@@ -9,9 +9,8 @@ services:
     image: dtrack-poc-jenkins:2.580.3
     environment:
       JENKINS_ADMIN_PASSWORD: "${JENKINS_ADMIN_PASSWORD:?JENKINS_ADMIN_PASSWORD must be set in .env}"
-      DTRACK_API_KEY: "${DTRACK_API_KEY:?DTRACK_API_KEY must be set in .env}"
-      # Optional: team API key for the Dependency-Track plugin job (see casc.yaml).
-      DTRACK_TEAM_API_KEY: "${DTRACK_TEAM_API_KEY:-}"
+      # Team API key used by the Dependency-Track plugin (see casc.yaml).
+      DTRACK_TEAM_API_KEY: "${DTRACK_TEAM_API_KEY:?DTRACK_TEAM_API_KEY must be set in .env}"
     ports:
       - "127.0.0.1:9090:8080"
     volumes:

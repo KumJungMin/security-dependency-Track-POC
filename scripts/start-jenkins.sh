@@ -17,7 +17,7 @@ case "${1:-}" in
     jenkins_compose down --volumes; ok "Jenkins stopped and volume removed."; exit 0 ;;
 esac
 
-require_env DTRACK_API_KEY JENKINS_ADMIN_PASSWORD
+require_env DTRACK_TEAM_API_KEY JENKINS_ADMIN_PASSWORD
 docker network inspect dependency-track-poc_default >/dev/null 2>&1 \
   || die "Dependency-Track network not found. Run ./scripts/start.sh first." "${EXIT_SERVICE_UNAVAILABLE}"
 

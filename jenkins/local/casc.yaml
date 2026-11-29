@@ -14,14 +14,6 @@ jenkins:
   authorizationStrategy:
     loggedInUsersCanDoAnything:
       allowAnonymousRead: false
-  globalNodeProperties:
-    - envVars:
-        env:
-          # The Jenkins container joins the Dependency-Track compose network.
-          - key: "DTRACK_API_URL"
-            value: "http://apiserver:8080"
-          - key: "DTRACK_REQUIRED_DATASOURCES"
-            value: "osv"
 
 security:
   # Dependency-Track plugin's findings / violations views need eval (plugin README).
@@ -33,18 +25,13 @@ credentials:
   system:
     domainCredentials:
       - credentials:
-          - string:
-              scope: GLOBAL
-              id: "dtrack-api-key"
-              description: "Dependency-Track service account API key (svc:poc-pipeline)"
-              secret: "${DTRACK_API_KEY}"
           # The plugin (7.2.0) calls GET /api/v1/team/self, which rejects service-account keys
           # (HTTP 400 "Invalid API key supplied" on DT 5.2.2) → it needs a TEAM API key.
           - string:
               scope: GLOBAL
               id: "dtrack-team-api-key"
               description: "Dependency-Track TEAM API key for the Jenkins plugin"
-              secret: "${DTRACK_TEAM_API_KEY:-not-set}"
+              secret: "${DTRACK_TEAM_API_KEY}"
 
 unclassified:
   location:
@@ -61,33 +48,23 @@ unclassified:
 
 jobs:
   - script: |
-      ['dtrack-poc-no-plugin': 'jenkins/Jenkinsfile', 'dtrack-poc-plugin': 'jenkins/Jenkinsfile.plugin'].each { name, path ->
-        pipelineJob(name) {
-          description(name == 'dtrack-poc-no-plugin'
-            ? 'Approach A: repo scripts + REST API (no Dependency-Track plugin)'
-            : 'Approach B: Dependency-Track Jenkins plugin (synchronous publishing + thresholds)')
-          // Same parameters as the Jenkinsfiles declare. Declaring them here keeps them across
-          // restarts (JCasC regenerates the job) and makes the very first build parameterized.
-          parameters {
-            if (name == 'dtrack-poc-no-plugin') {
-              choiceParam('APP', ['javascript-app', 'java-app'], 'Sample application to build')
-            }
-            choiceParam('VARIANT', ['vulnerable', 'patched'], 'Dependency set')
-            if (name == 'dtrack-poc-no-plugin') {
-              choiceParam('FAIL_ON', ['NONE', 'CRITICAL', 'HIGH', 'MEDIUM'], 'Mark the build UNSTABLE at/above this severity')
-            }
-          }
-          definition {
-            cpsScm {
-              scm {
-                git {
-                  remote { url('file:///repo') }
-                  branch('*/poc/dependency-track')
-                }
+      pipelineJob('dtrack-poc-plugin') {
+        description('Dependency-Track Jenkins plugin (synchronous publishing + thresholds)')
+        // Same parameter as Jenkinsfile.plugin declares. Declaring it here keeps it across
+        // restarts (JCasC regenerates the job) and makes the very first build parameterized.
+        parameters {
+          choiceParam('VARIANT', ['vulnerable', 'patched'], 'Dependency set of the Java sample')
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('file:///repo') }
+                branch('*/poc/dependency-track')
               }
-              scriptPath(path)
-              lightweight(false)
             }
+            scriptPath('jenkins/Jenkinsfile.plugin')
+            lightweight(false)
           }
         }
       }
