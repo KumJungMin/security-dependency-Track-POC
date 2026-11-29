@@ -1,0 +1,60 @@
+# OWASP Dependency-Track v5 local stack (PoC).
+#
+# Based on the official quickstart compose file:
+#   https://github.com/DependencyTrack/docs/blob/main/docs/tutorials/docker-compose.quickstart.yml
+#
+# Differences from the official file (and why):
+#   - Image tags pinned to exact versions (apiserver/frontend 5.2.2, postgres 18.7-alpine).
+#   - DB credentials come from .env instead of being hardcoded.
+#   - Container names / project name fixed so scripts can address them deterministically.
+#   - Ports stay bound to 127.0.0.1 only (same as official).
+
+name: dependency-track-poc
+
+services:
+  apiserver:
+    image: ghcr.io/dependencytrack/apiserver:5.2.2
+    depends_on:
+      postgres:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+    environment:
+      DT_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/dtrack"
+      DT_DATASOURCE_USERNAME: "dtrack"
+      DT_DATASOURCE_PASSWORD: "${DTRACK_DB_PASSWORD:?DTRACK_DB_PASSWORD must be set in .env}"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - "apiserver-data:/data"
+    restart: unless-stopped
+
+  frontend:
+    image: ghcr.io/dependencytrack/frontend:5.2.2
+    environment:
+      # Browser-side URL of the API server (the browser calls it directly).
+      API_BASE_URL: "http://localhost:8080"
+    ports:
+      - "127.0.0.1:8081:8080"
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: "dtrack"
+      POSTGRES_USER: "dtrack"
+      POSTGRES_PASSWORD: "${DTRACK_DB_PASSWORD:?DTRACK_DB_PASSWORD must be set in .env}"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+    volumes:
+      - "postgres-data:/var/lib/postgresql"
+    restart: unless-stopped
+
+volumes:
+  apiserver-data: {}
+  postgres-data: {}
