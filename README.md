@@ -30,7 +30,11 @@ cp .env.example .env        # DTRACK_DB_PASSWORD 변경
 # 4) 전체 시나리오 (A: 취약 → B: 패치 → 동일 버전 재업로드 → C: 재분석 → 전후 비교)
 ./scripts/run-poc.sh
 
-# 5) 종료 (데이터 볼륨 유지. 삭제는 --purge)
+# 5) (선택) 로컬 Jenkins에서 실제 파이프라인 보기 → http://localhost:9090
+./scripts/start-jenkins.sh                   # .env: JENKINS_ADMIN_PASSWORD, (플러그인 job용) DTRACK_TEAM_API_KEY
+
+# 6) 종료 (데이터 볼륨 유지. 삭제는 --purge)
+./scripts/start-jenkins.sh --stop
 ./scripts/stop.sh
 ```
 
@@ -50,6 +54,7 @@ cp .env.example .env        # DTRACK_DB_PASSWORD 변경
 | `fetch-findings.sh` / `--datasources` | – | 업로드 없이 현재 findings 조회 / 데이터 소스 동기화 상태 조회 |
 | `reanalyze.sh` | – | 새 빌드나 BOM 없이 기존 인벤토리를 재분석 (Scenario C, nightly job 용도) |
 | `run-poc.sh [--only javascript\|java]` | 1~6 | 두 앱에 대해 전체 시나리오 실행 후 근거 파일 저장 |
+| `start-jenkins.sh [--stop\|--purge]` | – | 로컬 Jenkins LTS(JCasC 자동 구성, 127.0.0.1:9090)와 두 pipeline job ([jenkins-integration.md §1](docs/jenkins-integration.md#1-로컬-jenkins에서-실행한-결과)) |
 
 ### 종료 코드 (Jenkins에서 원인별 분기 가능)
 
@@ -84,7 +89,9 @@ cp .env.example .env        # DTRACK_DB_PASSWORD 변경
 │   ├── src/{dtrack,analysis,sbom,report,commands,shared}/
 │   └── test/                   # node:test 단위 테스트
 ├── scripts/                    # Shell 진입점 (Jenkins sh step과 1:1 대응), lib/common.sh
-├── jenkins/Jenkinsfile         # Declarative Pipeline 예제 (플러그인 없는 방식 / 플러그인 방식)
+├── jenkins/
+│   ├── Jenkinsfile(.plugin)    # Declarative Pipeline (플러그인 없는 방식 / 플러그인 방식)
+│   └── local/                  # 로컬 Jenkins: Dockerfile, plugins.txt, casc.yaml, compose.yaml
 ├── artifacts/
 │   ├── sbom/{before,after}/    # 생성된 SBOM (+ alt/: 도구별 비교본)
 │   └── reports/                # API 응답 기반 근거 (JSON) 및 요약 (MD)
@@ -100,7 +107,7 @@ cp .env.example .env        # DTRACK_DB_PASSWORD 변경
 | Maven Wrapper | Maven을 시스템에 전역 설치하지 않음. Jenkins agent에서도 같은 Maven 버전이 보장됨 |
 | `tools/` (TypeScript) | 업로드 후 상태 폴링, 단계 구분, 판정, 비교 로직은 bash+jq로 짜면 유지보수가 어려움. 셸은 진입점 역할만 함 |
 | `scripts/reanalyze.sh`, `scripts/lib/common.sh` | Scenario C 단독 실행 (nightly job) / 공통 함수와 종료 코드 계약 |
-| `jenkins/Jenkinsfile` | 문서 속 예제를 실제 파일로 제공 |
+| `jenkins/Jenkinsfile*`, `jenkins/local/` | Jenkinsfile 예제를 실제 파일로 제공하고, 로컬 Jenkins에서 실행 검증 (초기 범위 밖이었으나 요청에 따라 추가) |
 | `docker-compose.yml`의 API 포트 8080 | v5 공식 compose가 API 8080, UI 8081을 사용함 (v4는 반대). 요구사항 예시의 `DTRACK_API_URL=http://localhost:8080`과 일치 |
 
 ## 선정 버전 (2026-11-29 기준 최신 안정 버전)

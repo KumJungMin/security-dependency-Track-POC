@@ -1,8 +1,10 @@
 # Jenkins 연계
 
-실제 Jenkins 서버는 설치하지 않았습니다. 아래 Pipeline Stage를 로컬 Shell Script로 재현해 실행했고(`./scripts/run-poc.sh`), Jenkinsfile은 예제 파일로만 제공합니다.
+두 단계로 검증했습니다.
+1. 셸 스크립트로 Pipeline Stage를 재현했습니다(`./scripts/run-poc.sh`).
+2. 이후 **로컬 Docker에 Jenkins LTS 2.580.3을 띄워** 두 Jenkinsfile을 실제로 실행했습니다(2026-11-29, §1).
 
-| Stage | 로컬 재현 | 실행 결과 |
+| Stage | 스크립트 | 실행 결과 |
 |---|---|---|
 | 1. Install Dependencies | `generate-*-sbom.sh`의 `npm ci --ignore-scripts` / `mvnw dependency:tree` | ✅ |
 | 2. Build | `npm run build` / `mvnw clean package` (테스트 포함) | ✅ |
@@ -10,6 +12,76 @@
 | 4. Validate SBOM | `validate-sbom.sh` (공식 스키마 + 그래프 + 기대 PURL) | ✅ |
 | 5. Upload SBOM | `upload-sbom.sh` → `POST /api/v1/bom` | ✅ |
 | 6. Check Analysis Status | 같은 스크립트 안에서 UPLOAD_ACCEPTED → BOM_PROCESSED → ANALYSIS_COMPLETED 순으로 확인하고, 데이터 소스 준비 상태로 판정 | ✅ |
+
+## 1. 로컬 Jenkins에서 실행한 결과
+
+```bash
+./scripts/start.sh            # Dependency-Track
+./scripts/start-jenkins.sh    # Jenkins → http://localhost:9090 (admin / .env의 JENKINS_ADMIN_PASSWORD)
+./scripts/start-jenkins.sh --stop
+```
+
+| 구성 | 내용 |
+|---|---|
+| 이미지 | `jenkins/jenkins:2.580.3-lts-jdk21`에 Node 22.18.0(SHA-256 검증), jq, unzip 추가 ([`jenkins/local/Dockerfile`](../jenkins/local/Dockerfile)) |
+| 플러그인 | configuration-as-code, job-dsl, workflow-aggregator, git, credentials-binding, pipeline-stage-view, pipeline-graph-view, timestamper, **dependency-track 7.2.0** (버전 고정: [`plugins.txt`](../jenkins/local/plugins.txt)) |
+| JCasC | 관리자 계정, Credential 2개(`dtrack-api-key` = Service Account 키, `dtrack-team-api-key` = 팀 키), 전역 환경변수 `DTRACK_API_URL=http://apiserver:8080`, 플러그인 전역 설정, Job 2개 ([`casc.yaml`](../jenkins/local/casc.yaml)). 비밀 값은 모두 `.env`에서 컨테이너 환경변수로 주입 |
+| 소스 | 저장소를 읽기 전용으로 마운트하고 `file:///repo`의 `poc/dependency-track` 브랜치를 체크아웃. **커밋된 내용만** 빌드됨 |
+| 네트워크 | Jenkins 컨테이너가 DT compose 네트워크에 참여. 포트는 `127.0.0.1:9090`에만 바인딩 |
+| 실행 위치 | built-in node(executor 2개). **로컬 데모 전용**이며 운영에서는 별도 agent를 써야 함 |
+
+### 1.1 방식 A (`dtrack-poc-no-plugin`) — 실행 결과
+
+근거: [`artifacts/reports/jenkins/dtrack-poc-no-plugin-runs.json`](../artifacts/reports/jenkins/dtrack-poc-no-plugin-runs.json), `no-plugin-build-3-console.txt`
+
+| 빌드 | 파라미터 | 결과 | 단계 |
+|---|---|---|---|
+| #2 | javascript-app / vulnerable / NONE | SUCCESS | Stage 1~6 모두 SUCCESS. 8건 탐지, 게이트 없음 |
+| #3 | java-app / vulnerable / **HIGH** | **UNSTABLE** | Stage 5+6만 UNSTABLE: 26건 탐지 → exit 8 → `unstable(...)` |
+| #4 | java-app / patched / HIGH | SUCCESS | 0건 → 통과 |
+
+화면에서 확인할 수 있는 것은 다음과 같습니다.
+- Stage View에서 Stage 1~6이 각각 표시되고 단계별 소요 시간이 나옵니다.
+- 콘솔 로그에 `UPLOAD_ACCEPTED → BOM_PROCESSED → ANALYSIS_COMPLETED` 진행이 찍힙니다.
+- Build Artifacts에 SBOM, `ci-sbom.md`(검증 리포트), `findings.md`가 보관됩니다.
+- API Key는 콘솔 로그에서 마스킹됩니다.
+
+### 1.2 방식 B (`dtrack-poc-plugin`) — 실행 결과와 발견 사항
+
+근거: `dtrack-poc-plugin-runs.json`, `plugin-build-3-console.txt`(실패), `plugin-build-5/6-console.txt`(성공)
+
+| 빌드 | 키 | 변형 | 결과 | 원인 |
+|---|---|---|---|---|
+| #1~#3 | Service Account 키 | vulnerable / patched / vulnerable | FAILURE | 업로드와 처리 대기는 성공. 결과 조회 직전 `GET /api/v1/team/self` → **HTTP 400 "Invalid API key supplied"** (`ApiClient.getTeamPermissions`) |
+| #4 | 팀 API Key | vulnerable | FAILURE | `Findings exceed configured thresholds` (CRITICAL ≥ 1 → FAILURE). 의도한 동작 |
+| #5 | 팀 API Key | patched | **SUCCESS** | 0건 |
+| #6 | 팀 API Key | vulnerable | FAILURE | 임계값 초과. `Evaluating new findings against previous build #5` |
+
+화면에서 확인할 수 있는 것은 다음과 같습니다.
+- 빌드 왼쪽 메뉴에 **Dependency-Track Findings**(`/<build>/dependency-track-findings/`)와 **Policy Violations**가 생깁니다.
+- Job 페이지에 **취약점 추세 차트와 정책 위반 추세 차트**가 생깁니다.
+- 콘솔 로그에 플러그인 진행 상황(`[DependencyTrack] …`)이 찍힙니다.
+
+**발견 1 — Service Account 키 비호환 (DT 5.2.2 + plugin 7.2.0)**
+- 플러그인은 권한을 확인하려고 `/api/v1/team/self`를 호출합니다. DT 5.2.2에서 이 API는 팀 API Key에만 응답하고, Service Account 키에는 400을 반환합니다(curl로 직접 재현함).
+- 그래서 **플러그인에는 팀 API Key를 써야 합니다.** 이 PoC에서는 팀 `jenkins-plugin`을 만들어 BOM_UPLOAD, PROJECT_CREATION_UPLOAD, VIEW_PORTFOLIO, VIEW_VULNERABILITY, VULNERABILITY_ANALYSIS, VIEW_POLICY_VIOLATION 권한을 주었습니다.
+- 2026-11-29 기준 플러그인 저장소에는 이 문제에 대한 이슈가 없습니다. 관련된 열린 이슈로는 workload identity 지원(#480, #485)만 있습니다.
+- DT 문서는 신규 자동화 계정으로 Service Account를 권장하므로([Access control](https://github.com/DependencyTrack/docs/blob/main/docs/concepts/access-control.md#service-accounts)) 이 부분은 상충합니다. 플러그인에 이슈를 보고하는 것을 권장합니다.
+
+**발견 2 — 비교 기준은 "이전 성공 빌드"뿐**
+- "New findings" 임계값은 이전 빌드 중 **SUCCESS인 빌드**와만 비교합니다(`getPreviousSuccessfulBuild`).
+- 따라서 임계값 때문에 FAILURE가 된 빌드는 비교 기준이 되지 않습니다.
+- 매 빌드마다 `projectVersion`을 바꾸면 DT 프로젝트가 빌드 수만큼 생깁니다(예: `build-4`, `build-5`, …).
+
+**발견 3 — CSP**
+- Jenkins 2.539+의 CSP가 enforce 모드이면 플러그인 화면이 깨집니다(README).
+- 로컬에서는 JCasC `security.contentSecurityPolicy.enforce: false`(report-only)로 우회했습니다.
+- 운영에서는 report-only로 두지 말고, CSP의 고급 설정으로 필요한 부분만 허용해야 합니다. 이 방법은 검증하지 않았습니다.
+
+**발견 4 — 첫 빌드와 JCasC 재시작**
+- Declarative `parameters`는 첫 빌드가 끝난 뒤에 등록됩니다. 그래서 첫 빌드에서는 `params.*`가 null입니다.
+- JCasC가 재시작 때 Job을 다시 생성하면, 빌드가 등록해 둔 파라미터가 사라집니다.
+- 대응: Jenkinsfile에 기본값 처리(`params.X ?: 'default'`)를 넣고, Job DSL에도 같은 파라미터를 선언했습니다.
 
 ## 방식 A: 플러그인 없이 연계 (권장)
 
@@ -46,24 +118,31 @@ until s=$(curl -sSf -H "X-Api-Key: $DTRACK_API_KEY" "$DTRACK_API_URL/api/v1/even
 |---|---|
 | 설치 요구사항 | Plugin Manager에서 `dependency-track` 설치. 전역 설정에 Backend URL, API Key(Credentials), (Frontend URL), Polling Timeout/Interval, Connection/Response Timeout 입력 |
 | Jenkins 버전 호환 | **7.x: DT 4.12 – 5.x, Jenkins 2.555.1+, Java 21+** / 6.x: DT 4.12 – 4.14, Jenkins 2.479.1+, Java 17+ (README Compatibility Matrix). DT v5를 쓰려면 7.x가 필요함 |
-| SBOM 업로드 | `dependencyTrackPublisher artifact:, projectName:/projectVersion:` 또는 `projectId:`. 이름과 버전으로 자동 생성하려면 전역 설정에서 "Auto Create Projects"를 켜야 함 (step 파라미터가 아님) |
+| SBOM 업로드 | `dependencyTrackPublisher artifact:, projectName:/projectVersion:` 또는 `projectId:`. 7.0부터 프로젝트 자동 생성이 항상 켜져 있음 (CHANGELOG: "remove the auto-create option. it is now always true"). 실측: `jenkins-plugin-java-app@build-N` 자동 생성 |
 | 분석 완료 대기 | `synchronous: true`. 처리가 끝날 때까지 기다린 뒤 findings와 정책 위반을 가져와 빌드 추세와 빌드별 findings 화면에 표시 |
 | 빌드 제어 | 동기 모드에서 `unstableTotal{Critical,High,Medium,Low,Unassigned}`, `failedTotal…`, `unstableNew…`, `failedNew…` 임계값과 `warnOnViolationWarn` / `failOnViolationFail` 사용 가능. 7.2.0부터 scripted pipeline이 FAILURE 결과를 재정의할 수 있음 |
-| 필요 권한 | BOM_UPLOAD, VIEW_PORTFOLIO, VULNERABILITY_ANALYSIS (필수) + PROJECT_CREATION_UPLOAD, VIEW_VULNERABILITY, VIEW_POLICY_VIOLATION, PORTFOLIO_MANAGEMENT (상황에 따라) |
-| 알려진 제약 | Jenkins 2.539부터 기본 적용되는 CSP 때문에 findings/정책 위반 화면이 표시되지 않음. `script-src`에 `unsafe-eval`을 추가해야 함 (README). 데이터 소스 동기화 상태는 확인하지 않음 (README에 해당 기능 없음) |
-| 검증 상태 | **NOT_VERIFIED**: Jenkins를 설치하지 않아 실행하지 못함 |
+| 필요 권한 | BOM_UPLOAD, VIEW_PORTFOLIO, VULNERABILITY_ANALYSIS (필수) + PROJECT_CREATION_UPLOAD, VIEW_VULNERABILITY, VIEW_POLICY_VIOLATION, PORTFOLIO_MANAGEMENT (상황에 따라). **키는 팀 API Key여야 함** (§1.2 발견 1) |
+| 알려진 제약 | CSP enforce 모드에서 화면이 깨짐 (§1.2 발견 3). Service Account 키 사용 불가 (발견 1). 비교 기준은 이전 성공 빌드뿐 (발견 2). 데이터 소스 동기화 상태는 확인하지 않음 |
+| 검증 상태 | **로컬 Jenkins 2.580.3에서 실행 검증함** (§1.2). 팀 API Key를 쓸 때 업로드, 대기, 임계값 판정, 빌드별 findings 화면, 추세 차트가 동작 |
 
 ## 방식 비교와 권장
 
 | 기준 | A. 플러그인 없음 | B. 플러그인 |
 |---|---|---|
 | Jenkins 버전 제약 | 없음 | 2.555.1+, Java 21 (7.x) |
-| 업로드, 대기, 게이트 | ✅ (PoC에서 실행 검증함) | ✅ (문서 기준) |
+| 업로드, 대기, 게이트 | ✅ (로컬 Jenkins에서 실행 검증) | ✅ (로컬 Jenkins에서 실행 검증, 팀 키 필요) |
+| 계정 유형 | Service Account 키 사용 가능 | **팀 API Key만 가능** |
 | 동기화 전 결과 보호 | ✅ (exit 7) | ❌ (문서에 없음) |
 | 빌드 추세 UI | ❌ | ✅ |
 | 이식성 | 높음 | Jenkins 전용 |
 
-권장 방식은 **A를 기본으로** 하고, Jenkins 버전 조건이 맞고 빌드 추세 화면이 필요한 팀만 B를 함께 쓰는 것입니다. B를 쓸 때는 데이터 소스 동기화 상태 확인을 별도 단계로 추가합니다.
+권장 방식은 **A를 기본으로** 하는 것입니다. B는 다음 조건을 모두 받아들일 수 있는 팀만 함께 씁니다.
+- Jenkins 2.555.1 이상
+- 팀 API Key 사용
+- CSP 예외 설정
+- 빌드 추세 화면이 필요함
+
+B를 쓸 때는 데이터 소스 동기화 상태 확인을 별도 단계로 추가합니다.
 
 ## Node.js 17 레거시 프로젝트
 

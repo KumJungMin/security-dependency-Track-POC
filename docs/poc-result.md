@@ -25,7 +25,7 @@
 | 프로젝트별 대시보드 | 가능 | 대시보드의 데이터(프로젝트, 컴포넌트, 위험도, finding 상세, 의존성 그래프, 메트릭 이력)는 API로 확인. **UI 화면은 직접 확인하지 못함.** 포트폴리오 메트릭은 매시 10분에 집계되어 실행 직후에는 0 | PARTIAL | [dashboard-guide.md](dashboard-guide.md). UI 확인 후 갱신 필요 |
 | 패치 후 취약점 해소 | 가능 | npm 8건 → **0건** (비교 키 7개 모두 RESOLVED), Maven 26건 → **0건** (26개 RESOLVED). remaining / introduced 0 | SUPPORTED | `artifacts/reports/*/comparison.md`, `B-patched.md` (verdict `NO_KNOWN_VULNERABILITIES`, OSV READY 상태) |
 | 빌드 없는 취약점 재분석 | 확인 필요 | 새 BOM 없이 수동 재분석 실행 → 5초 후 COMPLETED, `lastVulnerabilityAnalysis` 갱신, finding 26건 유지(중복 없음). 스케줄 재분석(기본 24시간)은 문서로만 확인. **신규 CVE 공개 후 재탐지는 재현하지 못함** | PARTIAL | `artifacts/reports/*/C-reanalysis.md`, `api-evidence/workflow-runs.json` (`analyze-project-manual:…`) |
-| Jenkins 연계 | 확인 필요 | Stage 1~6을 셸로 재현해 통과. 원인별 종료 코드(2~8) 확인. Jenkinsfile 2종(플러그인 없음 / 플러그인) 제공. **실제 Jenkins와 플러그인은 실행하지 않음** | PARTIAL | [jenkins-integration.md](jenkins-integration.md), `jenkins/` |
+| Jenkins 연계 | 확인 필요 | **로컬 Jenkins LTS 2.580.3에서 실제 실행.** 방식 A: Stage 1~6, 게이트 → UNSTABLE(#3) / SUCCESS(#4). 방식 B(plugin 7.2.0): 빌드별 Findings 화면, 추세 차트, 임계값 → FAILURE(#4, #6) / SUCCESS(#5). 단, **플러그인은 Service Account 키로는 실패**(`/api/v1/team/self` 400)해서 팀 API Key가 필요 | SUPPORTED (A) / PARTIAL (B) | [jenkins-integration.md §1](jenkins-integration.md#1-로컬-jenkins에서-실행한-결과), `artifacts/reports/jenkins/` |
 
 ## 2. 추가 검증 항목
 
@@ -62,7 +62,10 @@
    - 전후 diff 화면이 없습니다. 버전 분리와 메트릭 이력으로 대신 확인할 수 있습니다.
    - 포트폴리오 집계가 최대 1시간 늦을 수 있습니다.
    - UI 화면은 담당자가 직접 확인해야 합니다.
-4. **Jenkins:** 플러그인 없이 셸과 REST로 연계하는 방식(A)을 Stage 1~6 전체로 재현했습니다. 이 방식을 기본으로 권장합니다. 플러그인 7.x는 Jenkins 2.555.1+와 Java 21을 요구합니다.
+4. **Jenkins:** 로컬 Jenkins LTS에서 두 방식을 모두 실행했습니다.
+   - 플러그인 없이 연계하는 방식(A)을 기본으로 권장합니다.
+   - 플러그인(B)은 빌드별 findings 화면과 추세 차트를 제공합니다.
+   - 다만 B는 DT 5.2의 Service Account 키를 쓸 수 없고(팀 키 필요), CSP 예외 설정이 필요합니다.
 
 ### 남은 확인 작업
 
@@ -72,7 +75,7 @@
 | 2 | GitHub Advisories 활성화(PAT) 후 재실행: 소스 2개일 때 중복 finding과 alias 동작 | `DTRACK_REQUIRED_DATASOURCES=osv,github ./scripts/run-poc.sh` |
 | 3 | OSV `aliasSyncEnabled=true`로 바꾼 뒤 재분석해 alias 표시 확인 | UI의 Vulnerability Sources → OSV |
 | 4 | 신규 취약점 재탐지: Private vulnerability 등록(`VULNERABILITY_MANAGEMENT`) 후 `./scripts/reanalyze.sh` | 별도 권한이 있는 키 필요 |
-| 5 | 실제 Jenkins(2.555.1+)에서 `jenkins/Jenkinsfile` 실행, 플러그인 방식 검증 | 사내 Jenkins |
+| 5 | 사내 Jenkins(분리된 agent, CSP enforce 상태)에서 재검증. 플러그인의 Service Account 키 비호환을 플러그인 저장소에 보고 | 사내 Jenkins / 담당자 |
 
 ## 부록 A. 실행 로그 발췌
 
