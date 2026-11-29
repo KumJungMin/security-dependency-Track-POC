@@ -165,7 +165,7 @@ export class DependencyTrackClient {
       case 401:
         return new AuthError(`${where}: API key missing, invalid or expired. ${detail}`);
       case 403:
-        return new AuthError(`${where}: API key lacks a required permission (see docs/setup-guide.md §4). ${detail}`);
+        return new AuthError(`${where}: API key lacks a required permission (grant it in DT UI: Administration → Access Management). ${detail}`);
       case 400:
       case 409:
       case 413:

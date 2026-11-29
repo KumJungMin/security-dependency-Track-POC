@@ -37,7 +37,7 @@ export function loadConfig(env: Env = process.env): DtrackConfig {
   const apiKey = env['DTRACK_API_KEY']?.trim();
   if (!apiKey) {
     throw new ConfigError(
-      'DTRACK_API_KEY is not set. Create a service-account API key (docs/setup-guide.md §4) and put it in .env or the CI credential store.',
+      'DTRACK_API_KEY is not set. Create a service-account API key (DT UI: Administration → Access Management) and put it in .env or the CI credential store.',
     );
   }
 

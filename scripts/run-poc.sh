@@ -34,7 +34,7 @@ curl -fsS --max-time 5 "${DTRACK_API_URL}/api/version" >/dev/null \
 require_ready=(--require-ready)
 ((${#inconclusive_flag[@]})) && require_ready=()
 dt_cli datasources --out "${reports}/datasources.json" --markdown "${reports}/datasources.md" ${require_ready[@]+"${require_ready[@]}"} >/dev/null \
-  || die "Data sources not READY → results would be INCONCLUSIVE. Finish docs/setup-guide.md §5 (Mirror now) or pass --allow-inconclusive." $?
+  || die "Data sources not READY → results would be INCONCLUSIVE. Run "Mirror now" in DT UI (Administration → Vulnerability Sources) or pass --allow-inconclusive." $?
 
 # pipeline <app> <variant> <phase> <project-name> <project-version> <report-prefix> [extra upload flags…]
 pipeline() {

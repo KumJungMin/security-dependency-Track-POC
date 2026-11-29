@@ -1,6 +1,6 @@
-// Declarative Pipeline — Approach B: OWASP Dependency-Track Jenkins plugin.
+// Declarative Pipeline — OWASP Dependency-Track Jenkins plugin.
 // Plugin: https://plugins.jenkins.io/dependency-track/ (7.x supports DT 4.12 – 5.x,
-// requires Jenkins >= 2.555.1 and Java 21+; see docs/jenkins-integration.md).
+// requires Jenkins >= 2.555.1 and Java 21+).
 //
 // Global config (Manage Jenkins > System > Dependency-Track): backend URL, API key credential,
 // frontend URL, polling timeout/interval. The local PoC Jenkins sets these via jenkins/local/casc.yaml.

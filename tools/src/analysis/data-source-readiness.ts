@@ -47,7 +47,7 @@ export async function assessDataSources(client: DependencyTrackClient, names: re
           name,
           state,
           ...(lastRun ? { lastRun } : {}),
-          ...(state === 'NEVER_MIRRORED' ? { note: 'No mirror run. Enable the source and press "Mirror now" (docs/setup-guide.md §5).' } : {}),
+          ...(state === 'NEVER_MIRRORED' ? { note: 'No mirror run. Enable the source and press "Mirror now" (DT UI: Administration → Vulnerability Sources).' } : {}),
           ...(lastRun?.failure_reason ? { note: lastRun.failure_reason } : {}),
         };
       } catch (error) {
