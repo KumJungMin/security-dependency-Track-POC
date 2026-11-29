@@ -1,16 +1,23 @@
 #!/usr/bin/env bash
 # Jenkins stages 1–3 for the npm sample: Install → Build → Generate SBOM.
 #
-# Usage: ./scripts/generate-npm-sbom.sh [vulnerable|patched] [--compare-tools]
+# Usage: ./scripts/generate-npm-sbom.sh [vulnerable|patched] [--compare-tools] [--stage install|build|sbom]
 #   vulnerable (default) → artifacts/sbom/before/javascript-app.cdx.json
 #   patched              → artifacts/sbom/after/javascript-app.cdx.json
 #   --compare-tools      → also emit `npm sbom` and lockfile-only variants under <phase>/alt/
+#   --stage <name>       → run only one stage (lets a CI pipeline show them as separate stages)
 source "$(dirname "$0")/lib/common.sh"
 
-variant="${1:-vulnerable}"
-compare_tools=false
-[[ "${2:-}" == "--compare-tools" || "${1:-}" == "--compare-tools" ]] && compare_tools=true
-[[ "${variant}" == "--compare-tools" ]] && variant=vulnerable
+variant=vulnerable; compare_tools=false; only_stage=all
+while (($#)); do
+  case "$1" in
+    --compare-tools) compare_tools=true; shift ;;
+    --stage) only_stage="${2:?--stage needs install|build|sbom}"; shift 2 ;;
+    *) variant="$1"; shift ;;
+  esac
+done
+case "${only_stage}" in all|install|build|sbom) ;; *) die "Unknown stage '${only_stage}'" "${EXIT_CONFIG}" ;; esac
+runs() { [[ "${only_stage}" == all || "${only_stage}" == "$1" ]]; }
 
 case "${variant}" in
   vulnerable) phase=before ;;
@@ -27,13 +34,18 @@ mkdir -p "${out_dir}"
 
 [[ -x "${cyclonedx_npm}" ]] || (cd "${TOOLS_DIR}" && npm ci --ignore-scripts --no-audit --no-fund >&2)
 
-stage "Stage 1. Install Dependencies (npm ci, lockfile-exact, lifecycle scripts disabled)"
-# --ignore-scripts: never run install hooks of (intentionally vulnerable) packages.
-(cd "${app_dir}" && npm ci --ignore-scripts --no-audit --no-fund)
+if runs install; then
+  stage "Stage 1. Install Dependencies (npm ci, lockfile-exact, lifecycle scripts disabled)"
+  # --ignore-scripts: never run install hooks of (intentionally vulnerable) packages.
+  (cd "${app_dir}" && npm ci --ignore-scripts --no-audit --no-fund)
+fi
 
-stage "Stage 2. Build"
-(cd "${app_dir}" && npm run --silent build)
+if runs build; then
+  stage "Stage 2. Build"
+  (cd "${app_dir}" && npm run --silent build)
+fi
 
+runs sbom || exit 0
 stage "Stage 3. Generate SBOM (@cyclonedx/cyclonedx-npm 7.0.1, from node_modules)"
 # The generator lives in tools/, not in the app → it does not pollute the app's own SBOM.
 (cd "${app_dir}" && "${cyclonedx_npm}" \
