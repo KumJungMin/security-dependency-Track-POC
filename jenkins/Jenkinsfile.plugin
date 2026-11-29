@@ -1,0 +1,45 @@
+// Declarative Pipeline example — Approach B: OWASP Dependency-Track Jenkins plugin.
+// Plugin: https://plugins.jenkins.io/dependency-track/ (7.x supports DT 4.12 – 5.x,
+// requires Jenkins >= 2.555.1 and Java 21+ on the controller; see docs/jenkins-integration.md).
+//
+// NOT executed in this PoC (no Jenkins server).
+// Global config (Manage Jenkins > System > Dependency-Track): backend URL, API key credential,
+// polling timeout/interval. Values below override per job.
+
+pipeline {
+  agent any
+
+  stages {
+    stage('Install / Build / Generate SBOM') {
+      steps {
+        sh './scripts/generate-maven-sbom.sh vulnerable'
+      }
+    }
+
+    stage('Validate SBOM') {
+      steps {
+        sh './scripts/validate-sbom.sh artifacts/sbom/before/java-app.cdx.json'
+      }
+    }
+
+    stage('Publish to Dependency-Track') {
+      steps {
+        withCredentials([string(credentialsId: 'dtrack-api-key', variable: 'API_KEY')]) {
+          // synchronous: waits for processing and pulls findings → build trend + per-build findings.
+          // Thresholds put the build UNSTABLE / FAILURE when exceeded.
+          dependencyTrackPublisher(
+            artifact: 'artifacts/sbom/before/java-app.cdx.json',
+            projectName: 'poc-java-app',
+            projectVersion: "${env.BUILD_NUMBER}",
+            // projectName/projectVersion require "Auto Create Projects" in the GLOBAL plugin config
+            // (it is not a per-step parameter; checked against DependencyTrackPublisher.java v7.2.0).
+            synchronous: true,
+            dependencyTrackApiKey: API_KEY,
+            failedTotalCritical: 1,
+            unstableTotalHigh: 1
+          )
+        }
+      }
+    }
+  }
+}

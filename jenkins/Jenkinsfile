@@ -1,0 +1,85 @@
+// Declarative Pipeline example — Approach A: no Dependency-Track plugin.
+// SBOM is produced by the build tool, uploaded with this repo's scripts (REST API),
+// and the API key comes from Jenkins Credentials (never from the repository).
+//
+// NOT executed in this PoC (no Jenkins server). The shell steps are exactly the ones
+// ./scripts/run-poc.sh runs locally; see docs/jenkins-integration.md.
+//
+// Requirements on the agent: Node.js >= 22.18, Java >= 11, curl, jq (Maven comes from ./mvnw).
+// Jenkins plugins used: Pipeline, Credentials Binding (both part of the default setup).
+
+pipeline {
+  agent any
+
+  parameters {
+    choice(name: 'APP', choices: ['javascript-app', 'java-app'], description: 'Sample application to build')
+    choice(name: 'VARIANT', choices: ['vulnerable', 'patched'], description: 'Dependency set')
+    choice(name: 'FAIL_ON', choices: ['NONE', 'CRITICAL', 'HIGH', 'MEDIUM'], description: 'Fail the build at/above this severity')
+  }
+
+  environment {
+    DTRACK_API_URL = 'http://dependency-track.internal:8080'      // replace with the real API server URL
+    DTRACK_REQUIRED_DATASOURCES = 'osv'
+    DTRACK_POLL_TIMEOUT_SECONDS = '600'
+    PROJECT_NAME = "poc-${params.APP}"
+    PROJECT_VERSION = "${env.BRANCH_NAME ?: 'main'}-${env.BUILD_NUMBER}"
+    PHASE = "${params.VARIANT == 'vulnerable' ? 'before' : 'after'}"
+    BOM = "artifacts/sbom/${params.VARIANT == 'vulnerable' ? 'before' : 'after'}/${params.APP}.cdx.json"
+  }
+
+  options {
+    timeout(time: 30, unit: 'MINUTES')
+    timestamps()
+  }
+
+  stages {
+    // Stages 1–3 are inside the generator scripts (install → build → SBOM), printed as separate sections.
+    stage('Install / Build / Generate SBOM') {
+      steps {
+        script {
+          if (params.APP == 'java-app') {
+            sh "./scripts/generate-maven-sbom.sh ${params.VARIANT}"
+          } else {
+            sh "./scripts/generate-npm-sbom.sh ${params.VARIANT}"
+          }
+        }
+      }
+    }
+
+    stage('Validate SBOM') {
+      steps {
+        sh './scripts/validate-sbom.sh "$BOM"'
+      }
+    }
+
+    stage('Upload SBOM + Check Analysis Status') {
+      steps {
+        withCredentials([string(credentialsId: 'dtrack-api-key', variable: 'DTRACK_API_KEY')]) {
+          script {
+            def gate = params.FAIL_ON == 'NONE' ? '' : "--fail-on ${params.FAIL_ON}"
+            // Exit codes: 3 unreachable, 4 auth, 5 rejected, 6 timeout, 7 inconclusive, 8 gate failed.
+            def rc = sh(returnStatus: true, script: """
+              ./scripts/upload-sbom.sh --bom "\$BOM" \
+                --project-name "\$PROJECT_NAME" --project-version "\$PROJECT_VERSION" --latest \
+                --tags "ci,${params.APP}" \
+                --out "artifacts/reports/ci/findings.json" --markdown "artifacts/reports/ci/findings.md" ${gate}
+            """)
+            if (rc == 8) {
+              unstable("Vulnerability gate failed (>= ${params.FAIL_ON})")   // or error(...) to fail hard
+            } else if (rc == 7) {
+              unstable('Vulnerability data sources not ready: result INCONCLUSIVE')
+            } else if (rc != 0) {
+              error("Dependency-Track integration failed with exit code ${rc}")
+            }
+          }
+        }
+      }
+    }
+  }
+
+  post {
+    always {
+      archiveArtifacts artifacts: 'artifacts/sbom/**/*.json, artifacts/reports/**/*', allowEmptyArchive: true
+    }
+  }
+}
