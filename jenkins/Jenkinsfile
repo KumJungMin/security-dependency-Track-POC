@@ -1,12 +1,11 @@
-// Declarative Pipeline example — Approach A: no Dependency-Track plugin.
+// Declarative Pipeline — Approach A: no Dependency-Track plugin.
 // SBOM is produced by the build tool, uploaded with this repo's scripts (REST API),
 // and the API key comes from Jenkins Credentials (never from the repository).
 //
-// NOT executed in this PoC (no Jenkins server). The shell steps are exactly the ones
-// ./scripts/run-poc.sh runs locally; see docs/jenkins-integration.md.
-//
-// Requirements on the agent: Node.js >= 22.18, Java >= 11, curl, jq (Maven comes from ./mvnw).
-// Jenkins plugins used: Pipeline, Credentials Binding (both part of the default setup).
+// Runs on the local PoC Jenkins (./scripts/start-jenkins.sh) and on any Jenkins whose agent has
+// Node.js >= 22.18, Java >= 11, curl, jq, unzip (Maven comes from ./mvnw).
+// Required global/folder environment: DTRACK_API_URL (e.g. http://dependency-track.internal:8080).
+// Required credential: Secret text "dtrack-api-key". Plugins: Pipeline, Credentials Binding.
 
 pipeline {
   agent any
@@ -14,58 +13,54 @@ pipeline {
   parameters {
     choice(name: 'APP', choices: ['javascript-app', 'java-app'], description: 'Sample application to build')
     choice(name: 'VARIANT', choices: ['vulnerable', 'patched'], description: 'Dependency set')
-    choice(name: 'FAIL_ON', choices: ['NONE', 'CRITICAL', 'HIGH', 'MEDIUM'], description: 'Fail the build at/above this severity')
+    choice(name: 'FAIL_ON', choices: ['NONE', 'CRITICAL', 'HIGH', 'MEDIUM'], description: 'Mark the build UNSTABLE at/above this severity')
   }
 
   environment {
-    DTRACK_API_URL = 'http://dependency-track.internal:8080'      // replace with the real API server URL
-    DTRACK_REQUIRED_DATASOURCES = 'osv'
+    // params.* are null on the very first build (before Jenkins registers the parameters) → defaults.
+    APP = "${params.APP ?: 'javascript-app'}"
+    VARIANT = "${params.VARIANT ?: 'vulnerable'}"
+    FAIL_ON = "${params.FAIL_ON ?: 'NONE'}"
     DTRACK_POLL_TIMEOUT_SECONDS = '600'
-    PROJECT_NAME = "poc-${params.APP}"
-    PROJECT_VERSION = "${env.BRANCH_NAME ?: 'main'}-${env.BUILD_NUMBER}"
-    PHASE = "${params.VARIANT == 'vulnerable' ? 'before' : 'after'}"
-    BOM = "artifacts/sbom/${params.VARIANT == 'vulnerable' ? 'before' : 'after'}/${params.APP}.cdx.json"
+    PROJECT_NAME = "jenkins-${params.APP ?: 'javascript-app'}"
+    PROJECT_VERSION = "build-${env.BUILD_NUMBER}"
+    GENERATOR = "${(params.APP ?: 'javascript-app') == 'java-app' ? './scripts/generate-maven-sbom.sh' : './scripts/generate-npm-sbom.sh'}"
+    BOM = "artifacts/sbom/${(params.VARIANT ?: 'vulnerable') == 'vulnerable' ? 'before' : 'after'}/${params.APP ?: 'javascript-app'}.cdx.json"
   }
 
   options {
     timeout(time: 30, unit: 'MINUTES')
     timestamps()
+    buildDiscarder(logRotator(numToKeepStr: '20'))
   }
 
   stages {
-    // Stages 1–3 are inside the generator scripts (install → build → SBOM), printed as separate sections.
-    stage('Install / Build / Generate SBOM') {
-      steps {
-        script {
-          if (params.APP == 'java-app') {
-            sh "./scripts/generate-maven-sbom.sh ${params.VARIANT}"
-          } else {
-            sh "./scripts/generate-npm-sbom.sh ${params.VARIANT}"
-          }
-        }
-      }
+    stage('1. Install Dependencies') {
+      steps { sh '"$GENERATOR" "$VARIANT" --stage install' }
     }
-
-    stage('Validate SBOM') {
-      steps {
-        sh './scripts/validate-sbom.sh "$BOM"'
-      }
+    stage('2. Build') {
+      steps { sh '"$GENERATOR" "$VARIANT" --stage build' }
     }
-
-    stage('Upload SBOM + Check Analysis Status') {
+    stage('3. Generate SBOM') {
+      steps { sh '"$GENERATOR" "$VARIANT" --stage sbom' }
+    }
+    stage('4. Validate SBOM') {
+      steps { sh './scripts/validate-sbom.sh "$BOM" --report-name ci-sbom' }
+    }
+    stage('5+6. Upload SBOM / Check Analysis Status') {
       steps {
         withCredentials([string(credentialsId: 'dtrack-api-key', variable: 'DTRACK_API_KEY')]) {
           script {
-            def gate = params.FAIL_ON == 'NONE' ? '' : "--fail-on ${params.FAIL_ON}"
-            // Exit codes: 3 unreachable, 4 auth, 5 rejected, 6 timeout, 7 inconclusive, 8 gate failed.
+            def gate = env.FAIL_ON == 'NONE' ? '' : "--fail-on ${env.FAIL_ON}"
+            // Exit codes: 3 unreachable, 4 auth, 5 rejected, 6 failed/timeout, 7 inconclusive, 8 gate failed.
             def rc = sh(returnStatus: true, script: """
               ./scripts/upload-sbom.sh --bom "\$BOM" \
                 --project-name "\$PROJECT_NAME" --project-version "\$PROJECT_VERSION" --latest \
-                --tags "ci,${params.APP}" \
-                --out "artifacts/reports/ci/findings.json" --markdown "artifacts/reports/ci/findings.md" ${gate}
+                --tags "ci,${env.APP}" \
+                --out artifacts/reports/ci/findings.json --markdown artifacts/reports/ci/findings.md ${gate}
             """)
             if (rc == 8) {
-              unstable("Vulnerability gate failed (>= ${params.FAIL_ON})")   // or error(...) to fail hard
+              unstable("Vulnerability gate failed: findings at or above ${env.FAIL_ON}")
             } else if (rc == 7) {
               unstable('Vulnerability data sources not ready: result INCONCLUSIVE')
             } else if (rc != 0) {
@@ -79,7 +74,7 @@ pipeline {
 
   post {
     always {
-      archiveArtifacts artifacts: 'artifacts/sbom/**/*.json, artifacts/reports/**/*', allowEmptyArchive: true
+      archiveArtifacts artifacts: "${env.BOM}, artifacts/reports/ci/**, artifacts/reports/sbom/ci-sbom.*", allowEmptyArchive: true
     }
   }
 }

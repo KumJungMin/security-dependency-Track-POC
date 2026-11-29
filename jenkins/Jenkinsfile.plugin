@@ -1,45 +1,61 @@
-// Declarative Pipeline example — Approach B: OWASP Dependency-Track Jenkins plugin.
+// Declarative Pipeline — Approach B: OWASP Dependency-Track Jenkins plugin.
 // Plugin: https://plugins.jenkins.io/dependency-track/ (7.x supports DT 4.12 – 5.x,
-// requires Jenkins >= 2.555.1 and Java 21+ on the controller; see docs/jenkins-integration.md).
+// requires Jenkins >= 2.555.1 and Java 21+; see docs/jenkins-integration.md).
 //
-// NOT executed in this PoC (no Jenkins server).
 // Global config (Manage Jenkins > System > Dependency-Track): backend URL, API key credential,
-// polling timeout/interval. Values below override per job.
+// frontend URL, polling timeout/interval. The local PoC Jenkins sets these via jenkins/local/casc.yaml.
+// Since 7.0, projects are always auto-created from projectName/projectVersion (plugin CHANGELOG).
 
 pipeline {
   agent any
 
+  parameters {
+    choice(name: 'VARIANT', choices: ['vulnerable', 'patched'], description: 'Dependency set of the Java sample')
+  }
+
+  environment {
+    // params.* are null on the very first build (before Jenkins registers the parameters) → default.
+    VARIANT = "${params.VARIANT ?: 'vulnerable'}"
+    BOM = "artifacts/sbom/${(params.VARIANT ?: 'vulnerable') == 'vulnerable' ? 'before' : 'after'}/java-app.cdx.json"
+  }
+
+  options {
+    timeout(time: 30, unit: 'MINUTES')
+    timestamps()
+  }
+
   stages {
-    stage('Install / Build / Generate SBOM') {
+    stage('1. Install Dependencies') {
+      steps { sh './scripts/generate-maven-sbom.sh "$VARIANT" --stage install' }
+    }
+    stage('2. Build') {
+      steps { sh './scripts/generate-maven-sbom.sh "$VARIANT" --stage build' }
+    }
+    stage('3. Generate SBOM') {
+      steps { sh './scripts/generate-maven-sbom.sh "$VARIANT" --stage sbom' }
+    }
+    stage('4. Validate SBOM') {
+      steps { sh './scripts/validate-sbom.sh "$BOM" --report-name ci-sbom' }
+    }
+    stage('5+6. Publish to Dependency-Track') {
       steps {
-        sh './scripts/generate-maven-sbom.sh vulnerable'
+        // synchronous: waits for processing and pulls findings → per-build findings view + trend chart.
+        // Thresholds set the build result: >= 1 CRITICAL → FAILURE, >= 1 HIGH → UNSTABLE.
+        dependencyTrackPublisher(
+          artifact: env.BOM,
+          projectName: 'jenkins-plugin-java-app',
+          projectVersion: "build-${env.BUILD_NUMBER}",
+          synchronous: true,
+          failedTotalCritical: 1,
+          unstableTotalHigh: 1
+        )
       }
     }
+  }
 
-    stage('Validate SBOM') {
-      steps {
-        sh './scripts/validate-sbom.sh artifacts/sbom/before/java-app.cdx.json'
-      }
-    }
-
-    stage('Publish to Dependency-Track') {
-      steps {
-        withCredentials([string(credentialsId: 'dtrack-api-key', variable: 'API_KEY')]) {
-          // synchronous: waits for processing and pulls findings → build trend + per-build findings.
-          // Thresholds put the build UNSTABLE / FAILURE when exceeded.
-          dependencyTrackPublisher(
-            artifact: 'artifacts/sbom/before/java-app.cdx.json',
-            projectName: 'poc-java-app',
-            projectVersion: "${env.BUILD_NUMBER}",
-            // projectName/projectVersion require "Auto Create Projects" in the GLOBAL plugin config
-            // (it is not a per-step parameter; checked against DependencyTrackPublisher.java v7.2.0).
-            synchronous: true,
-            dependencyTrackApiKey: API_KEY,
-            failedTotalCritical: 1,
-            unstableTotalHigh: 1
-          )
-        }
-      }
+  post {
+    always {
+      archiveArtifacts artifacts: "${env.BOM}", allowEmptyArchive: true
     }
   }
 }

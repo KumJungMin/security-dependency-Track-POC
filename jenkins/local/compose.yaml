@@ -1,0 +1,31 @@
+# Local Jenkins for the PoC. Separate from docker-compose.yml so the Dependency-Track stack
+# stays exactly as the official setup. Started by ./scripts/start-jenkins.sh.
+name: dependency-track-poc-jenkins
+
+services:
+  jenkins:
+    build:
+      context: jenkins/local
+    image: dtrack-poc-jenkins:2.580.3
+    environment:
+      JENKINS_ADMIN_PASSWORD: "${JENKINS_ADMIN_PASSWORD:?JENKINS_ADMIN_PASSWORD must be set in .env}"
+      DTRACK_API_KEY: "${DTRACK_API_KEY:?DTRACK_API_KEY must be set in .env}"
+      # Optional: team API key for the Dependency-Track plugin job (see casc.yaml).
+      DTRACK_TEAM_API_KEY: "${DTRACK_TEAM_API_KEY:-}"
+    ports:
+      - "127.0.0.1:9090:8080"
+    volumes:
+      - "jenkins-home:/var/jenkins_home"
+      # Repository, read-only: jobs check it out via file:///repo (committed branch only).
+      - "./:/repo:ro"
+    networks:
+      - dtrack
+    restart: unless-stopped
+
+networks:
+  dtrack:
+    name: dependency-track-poc_default
+    external: true
+
+volumes:
+  jenkins-home: {}
