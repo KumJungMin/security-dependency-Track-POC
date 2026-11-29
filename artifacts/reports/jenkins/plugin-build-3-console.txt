@@ -1,0 +1,215 @@
+Started by user admin
+Checking out git file:///repo into /var/jenkins_home/workspace/dtrack-poc-plugin@script/2bc27cc5d4e055ebb69bea9a3acab16d6e13405f1d6b89d5258419a2eea5b89d to read jenkins/Jenkinsfile.plugin
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/dtrack-poc-plugin@script/2bc27cc5d4e055ebb69bea9a3acab16d6e13405f1d6b89d5258419a2eea5b89d/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url file:///repo # timeout=10
+Fetching upstream changes from file:///repo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- file:///repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/poc/dependency-track^{commit} # timeout=10
+Checking out Revision 89646ad74a9cabd82bc21d9d427d82712517d3f2 (refs/remotes/origin/poc/dependency-track)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 89646ad74a9cabd82bc21d9d427d82712517d3f2 # timeout=10
+Commit message: "feat(jenkins): add local Jenkins and split pipelines into six stages"
+ > git rev-list --no-walk 89646ad74a9cabd82bc21d9d427d82712517d3f2 # timeout=10
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/dtrack-poc-plugin
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/dtrack-poc-plugin/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url file:///repo # timeout=10
+Fetching upstream changes from file:///repo
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- file:///repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/poc/dependency-track^{commit} # timeout=10
+Checking out Revision 89646ad74a9cabd82bc21d9d427d82712517d3f2 (refs/remotes/origin/poc/dependency-track)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 89646ad74a9cabd82bc21d9d427d82712517d3f2 # timeout=10
+Commit message: "feat(jenkins): add local Jenkins and split pipelines into six stages"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 30 min
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (1. Install Dependencies)
+[Pipeline] sh
+[2026-11-29T08:52:37.323Z] + ./scripts/generate-maven-sbom.sh vulnerable --stage install
+[2026-11-29T08:52:37.323Z] 
+[2026-11-29T08:52:37.323Z] ==== Stage 1. Install Dependencies (resolve + record Maven's dependency tree) ====
+[2026-11-29T08:52:39.190Z] [ OK ] dependency:tree → artifacts/reports/java-app/dependency-tree-before.txt (+ -verbose)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (2. Build)
+[Pipeline] sh
+[2026-11-29T08:52:39.486Z] + ./scripts/generate-maven-sbom.sh vulnerable --stage build
+[2026-11-29T08:52:39.486Z] 
+[2026-11-29T08:52:39.486Z] ==== Stage 2. Build (mvn package, SBOM goal skipped) ====
+[2026-11-29T08:52:40.037Z] [INFO] Scanning for projects...
+[2026-11-29T08:52:40.037Z] [INFO] 
+[2026-11-29T08:52:40.037Z] [INFO] --------------------< com.example.poc:poc-java-app >--------------------
+[2026-11-29T08:52:40.037Z] [INFO] Building poc-java-app 1.0.0
+[2026-11-29T08:52:40.037Z] [INFO]   from pom.xml
+[2026-11-29T08:52:40.037Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-11-29T08:52:40.037Z] [INFO] 
+[2026-11-29T08:52:40.037Z] [INFO] --- clean:3.5.0:clean (default-clean) @ poc-java-app ---
+[2026-11-29T08:52:40.037Z] [INFO] Deleting /var/jenkins_home/workspace/dtrack-poc-plugin/samples/java-app/vulnerable/target
+[2026-11-29T08:52:40.037Z] [INFO] 
+[2026-11-29T08:52:40.037Z] [INFO] --- resources:3.5.0:resources (default-resources) @ poc-java-app ---
+[2026-11-29T08:52:40.037Z] [INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/dtrack-poc-plugin/samples/java-app/vulnerable/src/main/resources
+[2026-11-29T08:52:40.037Z] [INFO] 
+[2026-11-29T08:52:40.037Z] [INFO] --- compiler:3.16.0:compile (default-compile) @ poc-java-app ---
+[2026-11-29T08:52:40.287Z] [INFO] Recompiling the module because of changed source code.
+[2026-11-29T08:52:40.287Z] [INFO] Compiling 1 source file with javac [debug release 11] to target/classes
+[2026-11-29T08:52:40.287Z] [INFO] Annotation processing is enabled because one or more processors were found
+[2026-11-29T08:52:40.287Z]   on the class path. A future release of javac may disable annotation processing
+[2026-11-29T08:52:40.287Z]   unless at least one processor is specified by name (-processor), or a search
+[2026-11-29T08:52:40.287Z]   path is specified (--processor-path, --processor-module-path), or annotation
+[2026-11-29T08:52:40.287Z]   processing is enabled explicitly (-proc:only, -proc:full).
+[2026-11-29T08:52:40.287Z]   Use -Xlint:-options to suppress this message.
+[2026-11-29T08:52:40.287Z]   Use -proc:none to disable annotation processing.
+[2026-11-29T08:52:40.287Z] [INFO] 
+[2026-11-29T08:52:40.287Z] [INFO] --- resources:3.5.0:testResources (default-testResources) @ poc-java-app ---
+[2026-11-29T08:52:40.538Z] [INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/dtrack-poc-plugin/samples/java-app/vulnerable/src/test/resources
+[2026-11-29T08:52:40.538Z] [INFO] 
+[2026-11-29T08:52:40.538Z] [INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ poc-java-app ---
+[2026-11-29T08:52:40.538Z] [INFO] Recompiling the module because of changed dependency.
+[2026-11-29T08:52:40.538Z] [INFO] Compiling 1 source file with javac [debug release 11] to target/test-classes
+[2026-11-29T08:52:40.538Z] [INFO] Annotation processing is enabled because one or more processors were found
+[2026-11-29T08:52:40.538Z]   on the class path. A future release of javac may disable annotation processing
+[2026-11-29T08:52:40.538Z]   unless at least one processor is specified by name (-processor), or a search
+[2026-11-29T08:52:40.538Z]   path is specified (--processor-path, --processor-module-path), or annotation
+[2026-11-29T08:52:40.538Z]   processing is enabled explicitly (-proc:only, -proc:full).
+[2026-11-29T08:52:40.538Z]   Use -Xlint:-options to suppress this message.
+[2026-11-29T08:52:40.538Z]   Use -proc:none to disable annotation processing.
+[2026-11-29T08:52:40.538Z] [INFO] 
+[2026-11-29T08:52:40.538Z] [INFO] --- surefire:3.6.1:test (default-test) @ poc-java-app ---
+[2026-11-29T08:52:40.538Z] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[2026-11-29T08:52:40.538Z] [INFO] 
+[2026-11-29T08:52:40.538Z] [INFO] -------------------------------------------------------
+[2026-11-29T08:52:40.538Z] [INFO]  T E S T S
+[2026-11-29T08:52:40.538Z] [INFO] -------------------------------------------------------
+[2026-11-29T08:52:40.789Z] [INFO] Running com.example.poc.AppTest
+[2026-11-29T08:52:41.040Z] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.217 s -- in com.example.poc.AppTest
+[2026-11-29T08:52:41.040Z] [INFO] 
+[2026-11-29T08:52:41.040Z] [INFO] Results:
+[2026-11-29T08:52:41.040Z] [INFO] 
+[2026-11-29T08:52:41.040Z] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[2026-11-29T08:52:41.040Z] [INFO] 
+[2026-11-29T08:52:41.040Z] [INFO] 
+[2026-11-29T08:52:41.040Z] [INFO] --- jar:3.5.1:jar (default-jar) @ poc-java-app ---
+[2026-11-29T08:52:41.040Z] [INFO] Building jar: /var/jenkins_home/workspace/dtrack-poc-plugin/samples/java-app/vulnerable/target/poc-java-app-1.0.0.jar
+[2026-11-29T08:52:41.040Z] [INFO] 
+[2026-11-29T08:52:41.040Z] [INFO] --- cyclonedx:2.9.3:makeBom (generate-sbom) @ poc-java-app ---
+[2026-11-29T08:52:41.040Z] [INFO] Skipping CycloneDX goal
+[2026-11-29T08:52:41.040Z] [INFO] ------------------------------------------------------------------------
+[2026-11-29T08:52:41.040Z] [INFO] BUILD SUCCESS
+[2026-11-29T08:52:41.040Z] [INFO] ------------------------------------------------------------------------
+[2026-11-29T08:52:41.040Z] [INFO] Total time:  1.236 s
+[2026-11-29T08:52:41.040Z] [INFO] Finished at: 2026-11-29T08:52:41Z
+[2026-11-29T08:52:41.040Z] [INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (3. Generate SBOM)
+[Pipeline] sh
+[2026-11-29T08:52:41.603Z] + ./scripts/generate-maven-sbom.sh vulnerable --stage sbom
+[2026-11-29T08:52:41.603Z] 
+[2026-11-29T08:52:41.603Z] ==== Stage 3. Generate SBOM (cyclonedx-maven-plugin 2.9.3 makeBom on the resolved project) ====
+[2026-11-29T08:52:42.153Z] [INFO] Scanning for projects...
+[2026-11-29T08:52:42.153Z] [INFO] 
+[2026-11-29T08:52:42.153Z] [INFO] --------------------< com.example.poc:poc-java-app >--------------------
+[2026-11-29T08:52:42.153Z] [INFO] Building poc-java-app 1.0.0
+[2026-11-29T08:52:42.153Z] [INFO]   from pom.xml
+[2026-11-29T08:52:42.153Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-11-29T08:52:42.153Z] [INFO] 
+[2026-11-29T08:52:42.153Z] [INFO] --- cyclonedx:2.9.3:makeBom (generate-sbom) @ poc-java-app ---
+[2026-11-29T08:52:42.153Z] [INFO] CycloneDX: Resolving Dependencies
+[2026-11-29T08:52:42.404Z] [INFO] CycloneDX: Creating BOM version 1.6 with 6 component(s)
+[2026-11-29T08:52:42.656Z] [INFO] CycloneDX: Writing and validating BOM (JSON): /var/jenkins_home/workspace/dtrack-poc-plugin/samples/java-app/vulnerable/target/bom.json
+[2026-11-29T08:52:42.656Z] [WARNING] Unknown keyword meta:enum - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
+[2026-11-29T08:52:42.656Z] [WARNING] Unknown keyword deprecated - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
+[2026-11-29T08:52:42.656Z] [INFO]            attaching as poc-java-app-1.0.0-cyclonedx.json
+[2026-11-29T08:52:42.656Z] [INFO] ------------------------------------------------------------------------
+[2026-11-29T08:52:42.656Z] [INFO] BUILD SUCCESS
+[2026-11-29T08:52:42.656Z] [INFO] ------------------------------------------------------------------------
+[2026-11-29T08:52:42.656Z] [INFO] Total time:  0.534 s
+[2026-11-29T08:52:42.656Z] [INFO] Finished at: 2026-11-29T08:52:42Z
+[2026-11-29T08:52:42.656Z] [INFO] ------------------------------------------------------------------------
+[2026-11-29T08:52:42.656Z] [ OK ] SBOM written: artifacts/sbom/before/java-app.cdx.json
+[2026-11-29T08:52:42.656Z] [ OK ] JAR listing → artifacts/reports/java-app/jar-contents-before.txt
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (4. Validate SBOM)
+[Pipeline] sh
+[2026-11-29T08:52:42.952Z] + ./scripts/validate-sbom.sh artifacts/sbom/before/java-app.cdx.json --report-name ci-sbom
+[2026-11-29T08:52:42.952Z] {"file":"artifacts/sbom/before/java-app.cdx.json","valid":true,"specVersion":"1.6","counts":{"components":6,"direct":3,"transitive":3,"unreachable":0,"withoutPurl":0,"byScope":{"required":6}},"multipleVersions":[]}
+[2026-11-29T08:52:42.952Z] [ OK ] artifacts/sbom/before/java-app.cdx.json: CycloneDX 1.6 schema-valid; 6 components (direct=3, transitive=3)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (5+6. Publish to Dependency-Track)
+[Pipeline] dependencyTrackPublisher
+[2026-11-29T08:52:43.259Z] [DependencyTrack] Reading artifact "artifacts/sbom/before/java-app.cdx.json"
+[2026-11-29T08:52:43.261Z] [DependencyTrack] Publishing artifact "artifacts/sbom/before/java-app.cdx.json" to Dependency-Track - http://apiserver:8080
+[2026-11-29T08:52:43.288Z] [DependencyTrack] The artifact was successfully published. You may now navigate to http://localhost:8081/projects/ to view the results.
+[2026-11-29T08:52:43.288Z] [DependencyTrack] Polling Dependency-Track for processing status
+[2026-11-29T08:52:48.301Z] [DependencyTrack] Looking up id of newly created project with name "jenkins-plugin-java-app" and version "build-3"
+[2026-11-29T08:52:48.312Z] [DependencyTrack] Processing vulnerabilities
+[2026-11-29T08:52:48.339Z] [DependencyTrack] Invalid API key supplied.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] archiveArtifacts
+[2026-11-29T08:52:48.387Z] Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Also:   org.jenkinsci.plugins.workflow.actions.ErrorAction$ErrorId: cab29f9c-0742-452b-9b26-56428313cf23
+org.jenkinsci.plugins.DependencyTrack.api.ApiClientException: An error occurred connecting to Dependency-Track - HTTP response code: 400 Bad Request
+	at PluginClassLoader for dependency-track//org.jenkinsci.plugins.DependencyTrack.api.ApiClient.lambda$getTeamPermissions$2(ApiClient.java:151)
+	at PluginClassLoader for dependency-track//org.jenkinsci.plugins.DependencyTrack.api.ApiClient.lambda$executeWithRetry$15(ApiClient.java:489)
+	at PluginClassLoader for dependency-track//org.springframework.retry.support.RetryTemplate.doExecute(RetryTemplate.java:367)
+	at PluginClassLoader for dependency-track//org.springframework.retry.support.RetryTemplate.execute(RetryTemplate.java:240)
+	at PluginClassLoader for dependency-track//org.jenkinsci.plugins.DependencyTrack.api.ApiClient.executeWithRetry(ApiClient.java:489)
+	at PluginClassLoader for dependency-track//org.jenkinsci.plugins.DependencyTrack.api.ApiClient.getTeamPermissions(ApiClient.java:145)
+	at PluginClassLoader for dependency-track//org.jenkinsci.plugins.DependencyTrack.DependencyTrackPublisher.publishAnalysisResult(DependencyTrackPublisher.java:409)
+	at PluginClassLoader for dependency-track//org.jenkinsci.plugins.DependencyTrack.DependencyTrackPublisher.perform(DependencyTrackPublisher.java:348)
+	at PluginClassLoader for workflow-basic-steps//org.jenkinsci.plugins.workflow.steps.CoreStep$Execution.run(CoreStep.java:103)
+	at PluginClassLoader for workflow-basic-steps//org.jenkinsci.plugins.workflow.steps.CoreStep$Execution.run(CoreStep.java:72)
+	at PluginClassLoader for workflow-step-api//org.jenkinsci.plugins.workflow.steps.SynchronousNonBlockingStepExecution.lambda$start$0(SynchronousNonBlockingStepExecution.java:49)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Finished: FAILURE

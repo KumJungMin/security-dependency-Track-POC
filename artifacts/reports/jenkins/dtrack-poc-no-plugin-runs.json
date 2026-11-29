@@ -1,0 +1,170 @@
+[
+  {
+    "id": "4",
+    "status": "SUCCESS",
+    "durationSec": 13,
+    "stages": [
+      {
+        "name": "Declarative: Checkout SCM",
+        "status": "SUCCESS",
+        "durationSec": 0
+      },
+      {
+        "name": "1. Install Dependencies",
+        "status": "SUCCESS",
+        "durationSec": 3
+      },
+      {
+        "name": "2. Build",
+        "status": "SUCCESS",
+        "durationSec": 2
+      },
+      {
+        "name": "3. Generate SBOM",
+        "status": "SUCCESS",
+        "durationSec": 1
+      },
+      {
+        "name": "4. Validate SBOM",
+        "status": "SUCCESS",
+        "durationSec": 0
+      },
+      {
+        "name": "5+6. Upload SBOM / Check Analysis Status",
+        "status": "SUCCESS",
+        "durationSec": 5
+      },
+      {
+        "name": "Declarative: Post Actions",
+        "status": "SUCCESS",
+        "durationSec": 0
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "status": "UNSTABLE",
+    "durationSec": 22,
+    "stages": [
+      {
+        "name": "Declarative: Checkout SCM",
+        "status": "SUCCESS",
+        "durationSec": 0
+      },
+      {
+        "name": "1. Install Dependencies",
+        "status": "SUCCESS",
+        "durationSec": 8
+      },
+      {
+        "name": "2. Build",
+        "status": "SUCCESS",
+        "durationSec": 6
+      },
+      {
+        "name": "3. Generate SBOM",
+        "status": "SUCCESS",
+        "durationSec": 1
+      },
+      {
+        "name": "4. Validate SBOM",
+        "status": "SUCCESS",
+        "durationSec": 0
+      },
+      {
+        "name": "5+6. Upload SBOM / Check Analysis Status",
+        "status": "UNSTABLE",
+        "durationSec": 5
+      },
+      {
+        "name": "Declarative: Post Actions",
+        "status": "SUCCESS",
+        "durationSec": 0
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "status": "SUCCESS",
+    "durationSec": 12,
+    "stages": [
+      {
+        "name": "Declarative: Checkout SCM",
+        "status": "SUCCESS",
+        "durationSec": 0
+      },
+      {
+        "name": "1. Install Dependencies",
+        "status": "SUCCESS",
+        "durationSec": 1
+      },
+      {
+        "name": "2. Build",
+        "status": "SUCCESS",
+        "durationSec": 0
+      },
+      {
+        "name": "3. Generate SBOM",
+        "status": "SUCCESS",
+        "durationSec": 0
+      },
+      {
+        "name": "4. Validate SBOM",
+        "status": "SUCCESS",
+        "durationSec": 0
+      },
+      {
+        "name": "5+6. Upload SBOM / Check Analysis Status",
+        "status": "SUCCESS",
+        "durationSec": 5
+      },
+      {
+        "name": "Declarative: Post Actions",
+        "status": "SUCCESS",
+        "durationSec": 0
+      }
+    ]
+  },
+  {
+    "id": "1",
+    "status": "FAILED",
+    "durationSec": 4,
+    "stages": [
+      {
+        "name": "Declarative: Checkout SCM",
+        "status": "SUCCESS",
+        "durationSec": 0
+      },
+      {
+        "name": "1. Install Dependencies",
+        "status": "FAILED",
+        "durationSec": 0
+      },
+      {
+        "name": "2. Build",
+        "status": "FAILED",
+        "durationSec": 0
+      },
+      {
+        "name": "3. Generate SBOM",
+        "status": "FAILED",
+        "durationSec": 0
+      },
+      {
+        "name": "4. Validate SBOM",
+        "status": "FAILED",
+        "durationSec": 0
+      },
+      {
+        "name": "5+6. Upload SBOM / Check Analysis Status",
+        "status": "FAILED",
+        "durationSec": 0
+      },
+      {
+        "name": "Declarative: Post Actions",
+        "status": "SUCCESS",
+        "durationSec": 0
+      }
+    ]
+  }
+]
