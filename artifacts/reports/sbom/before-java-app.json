@@ -1,0 +1,113 @@
+{
+  "file": "artifacts/sbom/before/java-app.cdx.json",
+  "schema": {
+    "specVersion": "1.6",
+    "valid": true,
+    "validator": "@cyclonedx/cyclonedx-library JsonStrictValidator (CycloneDX 1.6)"
+  },
+  "missingExpectedPurls": [],
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:1a54c53d-257c-3b8f-ac3e-a11e2e8d8265",
+  "root": {
+    "bomRef": "pkg:maven/com.example.poc/poc-java-app@1.0.0?type=jar",
+    "coordinates": "com.example.poc:poc-java-app",
+    "version": "1.0.0",
+    "purl": "pkg:maven/com.example.poc/poc-java-app@1.0.0?type=jar"
+  },
+  "counts": {
+    "components": 6,
+    "direct": 3,
+    "transitive": 3,
+    "unreachable": 0,
+    "withoutPurl": 0,
+    "byScope": {
+      "required": 6
+    }
+  },
+  "multipleVersions": [],
+  "components": [
+    {
+      "bomRef": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1?type=jar",
+      "coordinates": "org.apache.logging.log4j:log4j-core",
+      "version": "2.14.1",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1?type=jar",
+      "scope": "required",
+      "relationship": "direct",
+      "path": [
+        "com.example.poc:poc-java-app@1.0.0",
+        "org.apache.logging.log4j:log4j-core@2.14.1"
+      ],
+      "properties": {}
+    },
+    {
+      "bomRef": "pkg:maven/org.apache.logging.log4j/log4j-api@2.14.1?type=jar",
+      "coordinates": "org.apache.logging.log4j:log4j-api",
+      "version": "2.14.1",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-api@2.14.1?type=jar",
+      "scope": "required",
+      "relationship": "transitive",
+      "path": [
+        "com.example.poc:poc-java-app@1.0.0",
+        "org.apache.logging.log4j:log4j-core@2.14.1",
+        "org.apache.logging.log4j:log4j-api@2.14.1"
+      ],
+      "properties": {}
+    },
+    {
+      "bomRef": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar",
+      "coordinates": "com.fasterxml.jackson.core:jackson-databind",
+      "version": "2.13.2",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar",
+      "scope": "required",
+      "relationship": "direct",
+      "path": [
+        "com.example.poc:poc-java-app@1.0.0",
+        "com.fasterxml.jackson.core:jackson-databind@2.13.2"
+      ],
+      "properties": {}
+    },
+    {
+      "bomRef": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.13.2?type=jar",
+      "coordinates": "com.fasterxml.jackson.core:jackson-annotations",
+      "version": "2.13.2",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.13.2?type=jar",
+      "scope": "required",
+      "relationship": "transitive",
+      "path": [
+        "com.example.poc:poc-java-app@1.0.0",
+        "com.fasterxml.jackson.core:jackson-databind@2.13.2",
+        "com.fasterxml.jackson.core:jackson-annotations@2.13.2"
+      ],
+      "properties": {}
+    },
+    {
+      "bomRef": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.13.2?type=jar",
+      "coordinates": "com.fasterxml.jackson.core:jackson-core",
+      "version": "2.13.2",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.13.2?type=jar",
+      "scope": "required",
+      "relationship": "transitive",
+      "path": [
+        "com.example.poc:poc-java-app@1.0.0",
+        "com.fasterxml.jackson.core:jackson-databind@2.13.2",
+        "com.fasterxml.jackson.core:jackson-core@2.13.2"
+      ],
+      "properties": {}
+    },
+    {
+      "bomRef": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.12.3?type=jar",
+      "coordinates": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
+      "version": "2.12.3",
+      "purl": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.12.3?type=jar",
+      "scope": "required",
+      "relationship": "direct",
+      "path": [
+        "com.example.poc:poc-java-app@1.0.0",
+        "com.fasterxml.jackson.datatype:jackson-datatype-jsr310@2.12.3"
+      ],
+      "properties": {}
+    }
+  ],
+  "problems": []
+}

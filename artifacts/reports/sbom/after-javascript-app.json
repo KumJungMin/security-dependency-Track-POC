@@ -1,0 +1,88 @@
+{
+  "file": "artifacts/sbom/after/javascript-app.cdx.json",
+  "schema": {
+    "specVersion": "1.6",
+    "valid": true,
+    "validator": "@cyclonedx/cyclonedx-library JsonStrictValidator (CycloneDX 1.6)"
+  },
+  "missingExpectedPurls": [],
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "root": {
+    "bomRef": "poc-javascript-app@1.0.0",
+    "coordinates": "poc-javascript-app",
+    "version": "1.0.0",
+    "purl": "pkg:npm/poc-javascript-app@1.0.0"
+  },
+  "counts": {
+    "components": 4,
+    "direct": 4,
+    "transitive": 0,
+    "unreachable": 0,
+    "withoutPurl": 0,
+    "byScope": {
+      "(none)": 4
+    }
+  },
+  "multipleVersions": [],
+  "components": [
+    {
+      "bomRef": "poc-javascript-app@1.0.0|lodash@4.18.1",
+      "coordinates": "lodash",
+      "version": "4.18.1",
+      "purl": "pkg:npm/lodash@4.18.1",
+      "relationship": "direct",
+      "path": [
+        "poc-javascript-app@1.0.0",
+        "lodash@4.18.1"
+      ],
+      "properties": {
+        "cdx:npm:package:path": "node_modules/lodash"
+      }
+    },
+    {
+      "bomRef": "poc-javascript-app@1.0.0|minimist@1.2.8",
+      "coordinates": "minimist",
+      "version": "1.2.8",
+      "purl": "pkg:npm/minimist@1.2.8",
+      "relationship": "direct",
+      "path": [
+        "poc-javascript-app@1.0.0",
+        "minimist@1.2.8"
+      ],
+      "properties": {
+        "cdx:npm:package:path": "node_modules/minimist"
+      }
+    },
+    {
+      "bomRef": "poc-javascript-app@1.0.0|mkdirp@0.5.6",
+      "coordinates": "mkdirp",
+      "version": "0.5.6",
+      "purl": "pkg:npm/mkdirp@0.5.6",
+      "relationship": "direct",
+      "path": [
+        "poc-javascript-app@1.0.0",
+        "mkdirp@0.5.6"
+      ],
+      "properties": {
+        "cdx:npm:package:path": "node_modules/mkdirp"
+      }
+    },
+    {
+      "bomRef": "poc-javascript-app@1.0.0|semver@5.7.2",
+      "coordinates": "semver",
+      "version": "5.7.2",
+      "purl": "pkg:npm/semver@5.7.2",
+      "relationship": "direct",
+      "path": [
+        "poc-javascript-app@1.0.0",
+        "semver@5.7.2"
+      ],
+      "properties": {
+        "cdx:npm:package:development": "true",
+        "cdx:npm:package:path": "node_modules/semver"
+      }
+    }
+  ],
+  "problems": []
+}

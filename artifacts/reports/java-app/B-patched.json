@@ -1,0 +1,195 @@
+{
+  "run": {
+    "kind": "bom-upload",
+    "token": "01a22662-3a27-7a89-81b6-ff7a059d91ee",
+    "project": {
+      "authors": [],
+      "name": "poc-java-app",
+      "version": "1.0.1",
+      "classifier": "APPLICATION",
+      "purl": "pkg:maven/com.example.poc/poc-java-app@1.0.0?type=jar",
+      "directDependencies": "[{\"name\": \"jackson-databind\", \"purl\": \"pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.0?type=jar\", \"uuid\": \"b1f2acc2-840c-43cf-9677-7d46a3b1e7b1\", \"group\": \"com.fasterxml.jackson.core\", \"scope\": \"REQUIRED\", \"version\": \"2.23.0\", \"objectType\": \"COMPONENT\", \"purlCoordinates\": \"pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.0\"}, {\"name\": \"jackson-datatype-jsr310\", \"purl\": \"pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.23.0?type=jar\", \"uuid\": \"aafb5f76-c9be-4d3b-a9e9-b996cbd20b8c\", \"group\": \"com.fasterxml.jackson.datatype\", \"scope\": \"REQUIRED\", \"version\": \"2.23.0\", \"objectType\": \"COMPONENT\", \"purlCoordinates\": \"pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.23.0\"}, {\"name\": \"log4j-core\", \"purl\": \"pkg:maven/org.apache.logging.log4j/log4j-core@2.26.1?type=jar\", \"uuid\": \"81f67bc4-efcf-4788-a6ff-d2d17743c457\", \"group\": \"org.apache.logging.log4j\", \"scope\": \"REQUIRED\", \"version\": \"2.26.1\", \"objectType\": \"COMPONENT\", \"purlCoordinates\": \"pkg:maven/org.apache.logging.log4j/log4j-core@2.26.1\"}]",
+      "uuid": "0626f5a3-c104-4ee4-9fe3-80cc5435c958",
+      "children": [],
+      "tags": [
+        {
+          "name": "poc"
+        },
+        {
+          "name": "maven"
+        }
+      ],
+      "lastBomImport": 1795940301406,
+      "lastBomImportFormat": "CycloneDX 1.6",
+      "lastInheritedRiskScore": 0,
+      "lastVulnerabilityAnalysis": 1795940302629,
+      "metadata": {
+        "tools": {
+          "components": [
+            {
+              "authors": [
+                {
+                  "name": "OWASP Foundation"
+                }
+              ],
+              "group": "org.cyclonedx",
+              "name": "cyclonedx-maven-plugin",
+              "version": "2.9.3",
+              "classifier": "LIBRARY",
+              "md5": "e7c87ab327b65b23c681fc9dc8bb620b",
+              "sha1": "fa3f0f04f4d5077b5e085d4d09aa2e68aeba5260",
+              "sha256": "c452d5eebe28bc86bef2e7c72d129f04f60877bef843eac8120f01fb655be293",
+              "sha384": "3df26b2a00d87fe090851975ebcc30217f98634e7c47d07128e148f325ebfe3bc0790b2f52ad4591734b7b0de738f003",
+              "sha512": "ec0344ed2ffe62d565aaf936a37140d04c7fffa8669a666be0366cd44eec3195232d79841cdec47030b79068216ac7e1a8c805255758e3d418dae32a4b9b9beb",
+              "sha3_256": "900e9c4edb18940ed3c4a4ba6946957fa613ef0d4b0c380551638f229206373c",
+              "sha3_384": "470c1b4962379b5b6494c75bd1475da3519bbe2543999c95f26b4021164d3d05419b0c3f704443162fe5433a204250e9",
+              "sha3_512": "5e36433e18ae24f7460902da27818874df5d1d73df1a97e49e7369335f7cc61ca595466a2d37789fba7eaa7f7f251b29216c3d7a78910b2ec38e2ed68ea84876",
+              "expandDependencyGraph": false,
+              "isInternal": false
+            }
+          ]
+        }
+      },
+      "isLatest": true,
+      "active": true,
+      "metrics": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "unassigned": 0,
+        "kev": 0,
+        "vulnerabilities": 0,
+        "vulnerableComponents": 0,
+        "components": 6,
+        "suppressed": 0,
+        "findingsTotal": 0,
+        "findingsAudited": 0,
+        "findingsUnaudited": 0,
+        "inheritedRiskScore": 0,
+        "policyViolationsFail": 0,
+        "policyViolationsWarn": 0,
+        "policyViolationsInfo": 0,
+        "policyViolationsTotal": 0,
+        "policyViolationsAudited": 0,
+        "policyViolationsUnaudited": 0,
+        "policyViolationsSecurityTotal": 0,
+        "policyViolationsSecurityAudited": 0,
+        "policyViolationsSecurityUnaudited": 0,
+        "policyViolationsLicenseTotal": 0,
+        "policyViolationsLicenseAudited": 0,
+        "policyViolationsLicenseUnaudited": 0,
+        "policyViolationsOperationalTotal": 0,
+        "policyViolationsOperationalAudited": 0,
+        "policyViolationsOperationalUnaudited": 0,
+        "firstOccurrence": 1795940303749,
+        "lastOccurrence": 1795940303749
+      },
+      "versions": [
+        {
+          "uuid": "1ca88ccd-8917-4c01-87b7-8e52bde640c4",
+          "version": "1.0.0",
+          "isLatest": false,
+          "active": true
+        },
+        {
+          "uuid": "0626f5a3-c104-4ee4-9fe3-80cc5435c958",
+          "version": "1.0.1",
+          "isLatest": true,
+          "active": true
+        }
+      ]
+    },
+    "phase": "ANALYSIS_COMPLETED",
+    "timeline": [
+      {
+        "phase": "SUBMITTED",
+        "at": "2026-11-29T08:18:21.325Z"
+      },
+      {
+        "phase": "UPLOAD_ACCEPTED",
+        "at": "2026-11-29T08:18:21.358Z",
+        "detail": "token=01a22662-3a27-7a89-81b6-ff7a059d91ee"
+      },
+      {
+        "phase": "BOM_PROCESSED",
+        "at": "2026-11-29T08:18:26.390Z",
+        "detail": "lastBomImport=2026-11-29T08:18:21.406Z"
+      },
+      {
+        "phase": "ANALYSIS_COMPLETED",
+        "at": "2026-11-29T08:18:26.390Z",
+        "detail": "after 5s"
+      }
+    ],
+    "lastTokenStatus": {
+      "processing": false,
+      "status": "COMPLETED"
+    }
+  },
+  "report": {
+    "generatedAt": "2026-11-29T08:18:26.415Z",
+    "project": {
+      "uuid": "0626f5a3-c104-4ee4-9fe3-80cc5435c958",
+      "name": "poc-java-app",
+      "version": "1.0.1"
+    },
+    "verdict": "NO_KNOWN_VULNERABILITIES",
+    "readiness": {
+      "ready": true,
+      "sources": [
+        {
+          "name": "osv",
+          "state": "READY",
+          "lastRun": {
+            "status": "COMPLETED",
+            "started_at": 1795940074364,
+            "completed_at": 1795940134396
+          }
+        }
+      ]
+    },
+    "bySeverity": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 0,
+      "UNASSIGNED": 0
+    },
+    "metrics": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unassigned": 0,
+      "kev": 0,
+      "vulnerabilities": 0,
+      "vulnerableComponents": 0,
+      "components": 6,
+      "suppressed": 0,
+      "findingsTotal": 0,
+      "findingsAudited": 0,
+      "findingsUnaudited": 0,
+      "inheritedRiskScore": 0,
+      "policyViolationsFail": 0,
+      "policyViolationsWarn": 0,
+      "policyViolationsInfo": 0,
+      "policyViolationsTotal": 0,
+      "policyViolationsAudited": 0,
+      "policyViolationsUnaudited": 0,
+      "policyViolationsSecurityTotal": 0,
+      "policyViolationsSecurityAudited": 0,
+      "policyViolationsSecurityUnaudited": 0,
+      "policyViolationsLicenseTotal": 0,
+      "policyViolationsLicenseAudited": 0,
+      "policyViolationsLicenseUnaudited": 0,
+      "policyViolationsOperationalTotal": 0,
+      "policyViolationsOperationalAudited": 0,
+      "policyViolationsOperationalUnaudited": 0,
+      "firstOccurrence": 1795940303749,
+      "lastOccurrence": 1795940303749
+    },
+    "findings": []
+  }
+}

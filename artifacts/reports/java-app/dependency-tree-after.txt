@@ -1,0 +1,9 @@
+com.example.poc:poc-java-app:jar:1.0.0
++- org.apache.logging.log4j:log4j-core:jar:2.26.1:compile
+|  \- org.apache.logging.log4j:log4j-api:jar:2.26.1:compile
++- com.fasterxml.jackson.core:jackson-databind:jar:2.23.0:compile
+|  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.23:compile
+|  \- com.fasterxml.jackson.core:jackson-core:jar:2.23.0:compile
++- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.23.0:compile
+\- junit:junit:jar:4.13.2:test
+   \- org.hamcrest:hamcrest-core:jar:1.3:test

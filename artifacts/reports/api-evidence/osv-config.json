@@ -1,0 +1,1 @@
+{"config":{"dataUrl":"https://storage.googleapis.com/osv-vulnerabilities","enabled":true,"ecosystems":["Maven","NuGet","PyPI","npm","Go"],"aliasSyncEnabled":false,"incrementalMirroringEnabled":true}}

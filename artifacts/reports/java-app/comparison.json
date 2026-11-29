@@ -1,0 +1,186 @@
+{
+  "before": {
+    "project": "poc-java-app@1.0.0",
+    "total": 26,
+    "bySeverity": {
+      "CRITICAL": 2,
+      "HIGH": 11,
+      "MEDIUM": 13,
+      "LOW": 0,
+      "INFO": 0,
+      "UNASSIGNED": 0
+    }
+  },
+  "after": {
+    "project": "poc-java-app@1.0.1",
+    "total": 0,
+    "bySeverity": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 0,
+      "UNASSIGNED": 0
+    }
+  },
+  "resolved": [
+    {
+      "component": "org.apache.logging.log4j:log4j-core",
+      "vulnId": "GHSA-7rjr-3q55-vv33",
+      "severity": "CRITICAL",
+      "beforeVersion": "2.14.1"
+    },
+    {
+      "component": "org.apache.logging.log4j:log4j-core",
+      "vulnId": "GHSA-jfh8-c2jp-5v3q",
+      "severity": "CRITICAL",
+      "beforeVersion": "2.14.1"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-core",
+      "vulnId": "GHSA-7hhh-6rmp-j9qf",
+      "severity": "HIGH",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-core",
+      "vulnId": "GHSA-h46c-h94j-95f3",
+      "severity": "HIGH",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-core",
+      "vulnId": "GHSA-r7wm-3cxj-wff9",
+      "severity": "HIGH",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-databind",
+      "vulnId": "GHSA-57j2-w4cx-62h2",
+      "severity": "HIGH",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-databind",
+      "vulnId": "GHSA-cxp5-3px4-pw24",
+      "severity": "HIGH",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-databind",
+      "vulnId": "GHSA-j3rv-43j4-c7qm",
+      "severity": "HIGH",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-databind",
+      "vulnId": "GHSA-jjjh-jjxp-wpff",
+      "severity": "HIGH",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-databind",
+      "vulnId": "GHSA-rgv9-q543-rqg4",
+      "severity": "HIGH",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-databind",
+      "vulnId": "GHSA-rmj7-2vxq-3g9f",
+      "severity": "HIGH",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-databind",
+      "vulnId": "GHSA-wv8q-qhhj-9h54",
+      "severity": "HIGH",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "org.apache.logging.log4j:log4j-core",
+      "vulnId": "GHSA-p6xc-xr62-6r2g",
+      "severity": "HIGH",
+      "beforeVersion": "2.14.1"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-databind",
+      "vulnId": "GHSA-3wrr-7qpf-2prh",
+      "severity": "MEDIUM",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-databind",
+      "vulnId": "GHSA-5gvw-p9qm-jgwh",
+      "severity": "MEDIUM",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-databind",
+      "vulnId": "GHSA-5jmj-h7xm-6q6v",
+      "severity": "MEDIUM",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-databind",
+      "vulnId": "GHSA-gx83-3vf8-gh7j",
+      "severity": "MEDIUM",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-databind",
+      "vulnId": "GHSA-hgj6-7826-r7m5",
+      "severity": "MEDIUM",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-databind",
+      "vulnId": "GHSA-vvgp-rfg2-7rr6",
+      "severity": "MEDIUM",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "com.fasterxml.jackson.core:jackson-databind",
+      "vulnId": "GHSA-wjgm-6hv5-3cvf",
+      "severity": "MEDIUM",
+      "beforeVersion": "2.13.2"
+    },
+    {
+      "component": "org.apache.logging.log4j:log4j-api",
+      "vulnId": "GHSA-qv9r-c865-cp47",
+      "severity": "MEDIUM",
+      "beforeVersion": "2.14.1"
+    },
+    {
+      "component": "org.apache.logging.log4j:log4j-core",
+      "vulnId": "GHSA-3pxv-7cmr-fjr4",
+      "severity": "MEDIUM",
+      "beforeVersion": "2.14.1"
+    },
+    {
+      "component": "org.apache.logging.log4j:log4j-core",
+      "vulnId": "GHSA-6hg6-v5c8-fphq",
+      "severity": "MEDIUM",
+      "beforeVersion": "2.14.1"
+    },
+    {
+      "component": "org.apache.logging.log4j:log4j-core",
+      "vulnId": "GHSA-8489-44mv-ggj8",
+      "severity": "MEDIUM",
+      "beforeVersion": "2.14.1"
+    },
+    {
+      "component": "org.apache.logging.log4j:log4j-core",
+      "vulnId": "GHSA-h383-gmxw-35v2",
+      "severity": "MEDIUM",
+      "beforeVersion": "2.14.1"
+    },
+    {
+      "component": "org.apache.logging.log4j:log4j-core",
+      "vulnId": "GHSA-vc5p-v9hr-52mj",
+      "severity": "MEDIUM",
+      "beforeVersion": "2.14.1"
+    }
+  ],
+  "remaining": [],
+  "introduced": []
+}

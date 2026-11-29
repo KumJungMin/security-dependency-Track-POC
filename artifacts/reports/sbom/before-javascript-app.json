@@ -1,0 +1,111 @@
+{
+  "file": "artifacts/sbom/before/javascript-app.cdx.json",
+  "schema": {
+    "specVersion": "1.6",
+    "valid": true,
+    "validator": "@cyclonedx/cyclonedx-library JsonStrictValidator (CycloneDX 1.6)"
+  },
+  "missingExpectedPurls": [],
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "root": {
+    "bomRef": "poc-javascript-app@1.0.0",
+    "coordinates": "poc-javascript-app",
+    "version": "1.0.0",
+    "purl": "pkg:npm/poc-javascript-app@1.0.0"
+  },
+  "counts": {
+    "components": 5,
+    "direct": 4,
+    "transitive": 1,
+    "unreachable": 0,
+    "withoutPurl": 0,
+    "byScope": {
+      "(none)": 5
+    }
+  },
+  "multipleVersions": [
+    {
+      "coordinates": "minimist",
+      "versions": [
+        "0.0.8",
+        "1.2.5"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "bomRef": "poc-javascript-app@1.0.0|lodash@4.17.20",
+      "coordinates": "lodash",
+      "version": "4.17.20",
+      "purl": "pkg:npm/lodash@4.17.20",
+      "relationship": "direct",
+      "path": [
+        "poc-javascript-app@1.0.0",
+        "lodash@4.17.20"
+      ],
+      "properties": {
+        "cdx:npm:package:path": "node_modules/lodash"
+      }
+    },
+    {
+      "bomRef": "poc-javascript-app@1.0.0|minimist@1.2.5",
+      "coordinates": "minimist",
+      "version": "1.2.5",
+      "purl": "pkg:npm/minimist@1.2.5",
+      "relationship": "direct",
+      "path": [
+        "poc-javascript-app@1.0.0",
+        "minimist@1.2.5"
+      ],
+      "properties": {
+        "cdx:npm:package:path": "node_modules/minimist"
+      }
+    },
+    {
+      "bomRef": "poc-javascript-app@1.0.0|mkdirp@0.5.1",
+      "coordinates": "mkdirp",
+      "version": "0.5.1",
+      "purl": "pkg:npm/mkdirp@0.5.1",
+      "relationship": "direct",
+      "path": [
+        "poc-javascript-app@1.0.0",
+        "mkdirp@0.5.1"
+      ],
+      "properties": {
+        "cdx:npm:package:path": "node_modules/mkdirp"
+      }
+    },
+    {
+      "bomRef": "poc-javascript-app@1.0.0|mkdirp@0.5.1|minimist@0.0.8",
+      "coordinates": "minimist",
+      "version": "0.0.8",
+      "purl": "pkg:npm/minimist@0.0.8",
+      "relationship": "transitive",
+      "path": [
+        "poc-javascript-app@1.0.0",
+        "mkdirp@0.5.1",
+        "minimist@0.0.8"
+      ],
+      "properties": {
+        "cdx:npm:package:path": "node_modules/mkdirp/node_modules/minimist"
+      }
+    },
+    {
+      "bomRef": "poc-javascript-app@1.0.0|semver@5.3.0",
+      "coordinates": "semver",
+      "version": "5.3.0",
+      "purl": "pkg:npm/semver@5.3.0",
+      "relationship": "direct",
+      "path": [
+        "poc-javascript-app@1.0.0",
+        "semver@5.3.0"
+      ],
+      "properties": {
+        "cdx:npm:package:development": "true",
+        "cdx:npm:package:path": "node_modules/semver"
+      }
+    }
+  ],
+  "problems": []
+}

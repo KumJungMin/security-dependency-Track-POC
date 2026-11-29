@@ -1,0 +1,239 @@
+{
+  "run": {
+    "kind": "bom-upload",
+    "token": "01a22661-cc09-7343-87d9-631fb6ba25c5",
+    "project": {
+      "authors": [],
+      "name": "poc-javascript-app-reupload",
+      "version": "main",
+      "classifier": "APPLICATION",
+      "purl": "pkg:npm/poc-javascript-app@1.0.0",
+      "directDependencies": "[{\"name\": \"lodash\", \"purl\": \"pkg:npm/lodash@4.18.1\", \"uuid\": \"85a26d53-d41d-4e84-b306-49de2527feb9\", \"version\": \"4.18.1\", \"objectType\": \"COMPONENT\", \"purlCoordinates\": \"pkg:npm/lodash@4.18.1\"}, {\"name\": \"minimist\", \"purl\": \"pkg:npm/minimist@1.2.8\", \"uuid\": \"3c925dab-dafd-4461-9d79-384e41bd261e\", \"version\": \"1.2.8\", \"objectType\": \"COMPONENT\", \"purlCoordinates\": \"pkg:npm/minimist@1.2.8\"}, {\"name\": \"mkdirp\", \"purl\": \"pkg:npm/mkdirp@0.5.6\", \"uuid\": \"b031659f-fb3a-4aa9-b3c9-6c885f058cf6\", \"version\": \"0.5.6\", \"objectType\": \"COMPONENT\", \"purlCoordinates\": \"pkg:npm/mkdirp@0.5.6\"}, {\"name\": \"semver\", \"purl\": \"pkg:npm/semver@5.7.2\", \"uuid\": \"e489c075-79a9-404f-8d36-ab872fa1c91e\", \"version\": \"5.7.2\", \"objectType\": \"COMPONENT\", \"purlCoordinates\": \"pkg:npm/semver@5.7.2\"}]",
+      "uuid": "59603c19-4d3e-40c5-b0a1-2e3a3ce1ab81",
+      "children": [],
+      "tags": [
+        {
+          "name": "poc"
+        },
+        {
+          "name": "npm"
+        },
+        {
+          "name": "reupload"
+        }
+      ],
+      "lastBomImport": 1795940273335,
+      "lastBomImportFormat": "CycloneDX 1.6",
+      "lastInheritedRiskScore": 0,
+      "lastVulnerabilityAnalysis": 1795940274163,
+      "metadata": {
+        "tools": {
+          "components": [
+            {
+              "authors": [],
+              "name": "npm",
+              "version": "10.9.3",
+              "classifier": "APPLICATION",
+              "expandDependencyGraph": false,
+              "isInternal": false
+            },
+            {
+              "authors": [
+                {
+                  "name": "Jan Kowalleck"
+                }
+              ],
+              "group": "@cyclonedx",
+              "name": "cyclonedx-library",
+              "version": "10.5.1",
+              "classifier": "LIBRARY",
+              "externalReferences": [
+                {
+                  "type": "issue-tracker",
+                  "url": "https://github.com/CycloneDX/cyclonedx-javascript-library/issues",
+                  "comment": "as detected from PackageJson property \"bugs.url\""
+                },
+                {
+                  "type": "vcs",
+                  "url": "git+https://github.com/CycloneDX/cyclonedx-javascript-library.git",
+                  "comment": "as detected from PackageJson property \"repository.url\""
+                },
+                {
+                  "type": "website",
+                  "url": "https://github.com/CycloneDX/cyclonedx-javascript-library#readme",
+                  "comment": "as detected from PackageJson property \"homepage\""
+                }
+              ],
+              "expandDependencyGraph": false,
+              "isInternal": false
+            },
+            {
+              "authors": [
+                {
+                  "name": "Jan Kowalleck"
+                }
+              ],
+              "group": "@cyclonedx",
+              "name": "cyclonedx-npm",
+              "version": "7.0.1",
+              "classifier": "APPLICATION",
+              "externalReferences": [
+                {
+                  "type": "issue-tracker",
+                  "url": "https://github.com/CycloneDX/cyclonedx-node-npm/issues",
+                  "comment": "as detected from PackageJson property \"bugs.url\""
+                },
+                {
+                  "type": "vcs",
+                  "url": "git+https://github.com/CycloneDX/cyclonedx-node-npm.git",
+                  "comment": "as detected from PackageJson property \"repository.url\""
+                },
+                {
+                  "type": "website",
+                  "url": "https://github.com/CycloneDX/cyclonedx-node-npm#readme",
+                  "comment": "as detected from PackageJson property \"homepage\""
+                }
+              ],
+              "expandDependencyGraph": false,
+              "isInternal": false
+            }
+          ]
+        }
+      },
+      "isLatest": false,
+      "active": true,
+      "metrics": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "unassigned": 0,
+        "kev": 0,
+        "vulnerabilities": 0,
+        "vulnerableComponents": 0,
+        "components": 4,
+        "suppressed": 0,
+        "findingsTotal": 0,
+        "findingsAudited": 0,
+        "findingsUnaudited": 0,
+        "inheritedRiskScore": 0,
+        "policyViolationsFail": 0,
+        "policyViolationsWarn": 0,
+        "policyViolationsInfo": 0,
+        "policyViolationsTotal": 0,
+        "policyViolationsAudited": 0,
+        "policyViolationsUnaudited": 0,
+        "policyViolationsSecurityTotal": 0,
+        "policyViolationsSecurityAudited": 0,
+        "policyViolationsSecurityUnaudited": 0,
+        "policyViolationsLicenseTotal": 0,
+        "policyViolationsLicenseAudited": 0,
+        "policyViolationsLicenseUnaudited": 0,
+        "policyViolationsOperationalTotal": 0,
+        "policyViolationsOperationalAudited": 0,
+        "policyViolationsOperationalUnaudited": 0,
+        "firstOccurrence": 1795940275386,
+        "lastOccurrence": 1795940275386
+      },
+      "versions": [
+        {
+          "uuid": "59603c19-4d3e-40c5-b0a1-2e3a3ce1ab81",
+          "version": "main",
+          "isLatest": false,
+          "active": true
+        }
+      ]
+    },
+    "phase": "ANALYSIS_COMPLETED",
+    "timeline": [
+      {
+        "phase": "SUBMITTED",
+        "at": "2026-11-29T08:17:53.246Z"
+      },
+      {
+        "phase": "UPLOAD_ACCEPTED",
+        "at": "2026-11-29T08:17:53.279Z",
+        "detail": "token=01a22661-cc09-7343-87d9-631fb6ba25c5"
+      },
+      {
+        "phase": "BOM_PROCESSED",
+        "at": "2026-11-29T08:17:58.316Z",
+        "detail": "lastBomImport=2026-11-29T08:17:53.335Z"
+      },
+      {
+        "phase": "ANALYSIS_COMPLETED",
+        "at": "2026-11-29T08:17:58.317Z",
+        "detail": "after 5s"
+      }
+    ],
+    "lastTokenStatus": {
+      "processing": false,
+      "status": "COMPLETED"
+    }
+  },
+  "report": {
+    "generatedAt": "2026-11-29T08:17:58.365Z",
+    "project": {
+      "uuid": "59603c19-4d3e-40c5-b0a1-2e3a3ce1ab81",
+      "name": "poc-javascript-app-reupload",
+      "version": "main"
+    },
+    "verdict": "NO_KNOWN_VULNERABILITIES",
+    "readiness": {
+      "ready": true,
+      "sources": [
+        {
+          "name": "osv",
+          "state": "READY",
+          "lastRun": {
+            "status": "COMPLETED",
+            "started_at": 1795940074364,
+            "completed_at": 1795940134396
+          }
+        }
+      ]
+    },
+    "bySeverity": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 0,
+      "UNASSIGNED": 0
+    },
+    "metrics": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "unassigned": 0,
+      "kev": 0,
+      "vulnerabilities": 0,
+      "vulnerableComponents": 0,
+      "components": 4,
+      "suppressed": 0,
+      "findingsTotal": 0,
+      "findingsAudited": 0,
+      "findingsUnaudited": 0,
+      "inheritedRiskScore": 0,
+      "policyViolationsFail": 0,
+      "policyViolationsWarn": 0,
+      "policyViolationsInfo": 0,
+      "policyViolationsTotal": 0,
+      "policyViolationsAudited": 0,
+      "policyViolationsUnaudited": 0,
+      "policyViolationsSecurityTotal": 0,
+      "policyViolationsSecurityAudited": 0,
+      "policyViolationsSecurityUnaudited": 0,
+      "policyViolationsLicenseTotal": 0,
+      "policyViolationsLicenseAudited": 0,
+      "policyViolationsLicenseUnaudited": 0,
+      "policyViolationsOperationalTotal": 0,
+      "policyViolationsOperationalAudited": 0,
+      "policyViolationsOperationalUnaudited": 0,
+      "firstOccurrence": 1795940275386,
+      "lastOccurrence": 1795940275386
+    },
+    "findings": []
+  }
+}

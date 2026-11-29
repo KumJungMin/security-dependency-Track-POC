@@ -1,0 +1,1267 @@
+{
+  "run": {
+    "kind": "bom-upload",
+    "token": "01a22662-4ea8-7a1f-8a5e-a9580555e919",
+    "project": {
+      "authors": [],
+      "name": "poc-java-app-reupload",
+      "version": "main",
+      "classifier": "APPLICATION",
+      "purl": "pkg:maven/com.example.poc/poc-java-app@1.0.0?type=jar",
+      "directDependencies": "[{\"name\": \"jackson-databind\", \"purl\": \"pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar\", \"uuid\": \"524a8cef-902e-4e6c-a4e3-eca63a53241f\", \"group\": \"com.fasterxml.jackson.core\", \"scope\": \"REQUIRED\", \"version\": \"2.13.2\", \"objectType\": \"COMPONENT\", \"purlCoordinates\": \"pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2\"}, {\"name\": \"jackson-datatype-jsr310\", \"purl\": \"pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.12.3?type=jar\", \"uuid\": \"81045848-cc66-42ff-b555-077e166f61b5\", \"group\": \"com.fasterxml.jackson.datatype\", \"scope\": \"REQUIRED\", \"version\": \"2.12.3\", \"objectType\": \"COMPONENT\", \"purlCoordinates\": \"pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.12.3\"}, {\"name\": \"log4j-core\", \"purl\": \"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1?type=jar\", \"uuid\": \"8c6fb5c7-7540-4d51-9e4b-95328a125068\", \"group\": \"org.apache.logging.log4j\", \"scope\": \"REQUIRED\", \"version\": \"2.14.1\", \"objectType\": \"COMPONENT\", \"purlCoordinates\": \"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1\"}]",
+      "uuid": "d75e8886-5af1-46f1-9408-e1ef17edf72f",
+      "children": [],
+      "tags": [
+        {
+          "name": "poc"
+        },
+        {
+          "name": "maven"
+        },
+        {
+          "name": "reupload"
+        }
+      ],
+      "lastBomImport": 1795940306708,
+      "lastBomImportFormat": "CycloneDX 1.6",
+      "lastInheritedRiskScore": 114,
+      "lastVulnerabilityAnalysis": 1795940308238,
+      "metadata": {
+        "tools": {
+          "components": [
+            {
+              "authors": [
+                {
+                  "name": "OWASP Foundation"
+                }
+              ],
+              "group": "org.cyclonedx",
+              "name": "cyclonedx-maven-plugin",
+              "version": "2.9.3",
+              "classifier": "LIBRARY",
+              "md5": "e7c87ab327b65b23c681fc9dc8bb620b",
+              "sha1": "fa3f0f04f4d5077b5e085d4d09aa2e68aeba5260",
+              "sha256": "c452d5eebe28bc86bef2e7c72d129f04f60877bef843eac8120f01fb655be293",
+              "sha384": "3df26b2a00d87fe090851975ebcc30217f98634e7c47d07128e148f325ebfe3bc0790b2f52ad4591734b7b0de738f003",
+              "sha512": "ec0344ed2ffe62d565aaf936a37140d04c7fffa8669a666be0366cd44eec3195232d79841cdec47030b79068216ac7e1a8c805255758e3d418dae32a4b9b9beb",
+              "sha3_256": "900e9c4edb18940ed3c4a4ba6946957fa613ef0d4b0c380551638f229206373c",
+              "sha3_384": "470c1b4962379b5b6494c75bd1475da3519bbe2543999c95f26b4021164d3d05419b0c3f704443162fe5433a204250e9",
+              "sha3_512": "5e36433e18ae24f7460902da27818874df5d1d73df1a97e49e7369335f7cc61ca595466a2d37789fba7eaa7f7f251b29216c3d7a78910b2ec38e2ed68ea84876",
+              "expandDependencyGraph": false,
+              "isInternal": false
+            }
+          ]
+        }
+      },
+      "isLatest": false,
+      "active": true,
+      "metrics": {
+        "critical": 2,
+        "high": 11,
+        "medium": 13,
+        "low": 0,
+        "unassigned": 0,
+        "kev": 0,
+        "vulnerabilities": 26,
+        "vulnerableComponents": 4,
+        "components": 6,
+        "suppressed": 0,
+        "findingsTotal": 26,
+        "findingsAudited": 0,
+        "findingsUnaudited": 26,
+        "inheritedRiskScore": 114,
+        "policyViolationsFail": 0,
+        "policyViolationsWarn": 0,
+        "policyViolationsInfo": 0,
+        "policyViolationsTotal": 0,
+        "policyViolationsAudited": 0,
+        "policyViolationsUnaudited": 0,
+        "policyViolationsSecurityTotal": 0,
+        "policyViolationsSecurityAudited": 0,
+        "policyViolationsSecurityUnaudited": 0,
+        "policyViolationsLicenseTotal": 0,
+        "policyViolationsLicenseAudited": 0,
+        "policyViolationsLicenseUnaudited": 0,
+        "policyViolationsOperationalTotal": 0,
+        "policyViolationsOperationalAudited": 0,
+        "policyViolationsOperationalUnaudited": 0,
+        "firstOccurrence": 1795940309759,
+        "lastOccurrence": 1795940309759
+      },
+      "versions": [
+        {
+          "uuid": "d75e8886-5af1-46f1-9408-e1ef17edf72f",
+          "version": "main",
+          "isLatest": false,
+          "active": true
+        }
+      ]
+    },
+    "phase": "ANALYSIS_COMPLETED",
+    "timeline": [
+      {
+        "phase": "SUBMITTED",
+        "at": "2026-11-29T08:18:26.575Z"
+      },
+      {
+        "phase": "UPLOAD_ACCEPTED",
+        "at": "2026-11-29T08:18:26.607Z",
+        "detail": "token=01a22662-4ea8-7a1f-8a5e-a9580555e919"
+      },
+      {
+        "phase": "BOM_PROCESSED",
+        "at": "2026-11-29T08:18:31.637Z",
+        "detail": "lastBomImport=2026-11-29T08:18:26.708Z"
+      },
+      {
+        "phase": "ANALYSIS_COMPLETED",
+        "at": "2026-11-29T08:18:31.637Z",
+        "detail": "after 5s"
+      }
+    ],
+    "lastTokenStatus": {
+      "processing": false,
+      "status": "COMPLETED"
+    }
+  },
+  "report": {
+    "generatedAt": "2026-11-29T08:18:31.754Z",
+    "project": {
+      "uuid": "d75e8886-5af1-46f1-9408-e1ef17edf72f",
+      "name": "poc-java-app-reupload",
+      "version": "main"
+    },
+    "verdict": "VULNERABLE",
+    "readiness": {
+      "ready": true,
+      "sources": [
+        {
+          "name": "osv",
+          "state": "READY",
+          "lastRun": {
+            "status": "COMPLETED",
+            "started_at": 1795940074364,
+            "completed_at": 1795940134396
+          }
+        }
+      ]
+    },
+    "bySeverity": {
+      "CRITICAL": 2,
+      "HIGH": 11,
+      "MEDIUM": 13,
+      "LOW": 0,
+      "INFO": 0,
+      "UNASSIGNED": 0
+    },
+    "metrics": {
+      "critical": 2,
+      "high": 11,
+      "medium": 13,
+      "low": 0,
+      "unassigned": 0,
+      "kev": 0,
+      "vulnerabilities": 26,
+      "vulnerableComponents": 4,
+      "components": 6,
+      "suppressed": 0,
+      "findingsTotal": 26,
+      "findingsAudited": 0,
+      "findingsUnaudited": 26,
+      "inheritedRiskScore": 114,
+      "policyViolationsFail": 0,
+      "policyViolationsWarn": 0,
+      "policyViolationsInfo": 0,
+      "policyViolationsTotal": 0,
+      "policyViolationsAudited": 0,
+      "policyViolationsUnaudited": 0,
+      "policyViolationsSecurityTotal": 0,
+      "policyViolationsSecurityAudited": 0,
+      "policyViolationsSecurityUnaudited": 0,
+      "policyViolationsLicenseTotal": 0,
+      "policyViolationsLicenseAudited": 0,
+      "policyViolationsLicenseUnaudited": 0,
+      "policyViolationsOperationalTotal": 0,
+      "policyViolationsOperationalAudited": 0,
+      "policyViolationsOperationalUnaudited": 0,
+      "firstOccurrence": 1795940309759,
+      "lastOccurrence": 1795940309759
+    },
+    "findings": [
+      {
+        "component": "org.apache.logging.log4j:log4j-core",
+        "version": "2.14.1",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1?type=jar",
+        "vulnId": "GHSA-7rjr-3q55-vv33",
+        "source": "GITHUB",
+        "severity": "CRITICAL",
+        "cvssV3": 9,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.4.0, < 2.12.2 [OSV]",
+          ">= 2.13.0, < 2.16.0 [OSV]",
+          "< 2.3.1 [OSV]"
+        ],
+        "fixedIn": [
+          "2.12.2",
+          "2.16.0",
+          "2.3.1"
+        ],
+        "latestVersion": "2.26.1",
+        "referencedCves": [
+          "CVE-2021-44228",
+          "CVE-2021-45046"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2021-45046",
+          "https://www.oracle.com/security-alerts/cpujul2022.html",
+          "https://www.oracle.com/security-alerts/cpujan2022.html",
+          "https://www.oracle.com/security-alerts/cpuapr2022.html",
+          "https://www.oracle.com/security-alerts/alert-cve-2021-44228.html",
+          "https://www.openwall.com/lists/oss-security/2021/12/18/1",
+          "https://www.openwall.com/lists/oss-security/2021/12/15/3",
+          "https://www.openwall.com/lists/oss-security/2021/12/14/4",
+          "https://www.kb.cert.org/vuls/id/930724",
+          "https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00646.html",
+          "https://www.debian.org/security/2021/dsa-5022",
+          "https://www.cve.org/CVERecord?id=CVE-2021-44228",
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-45046",
+          "https://security.gentoo.org/glsa/202310-16",
+          "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd",
+          "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2021-0032",
+          "https://logging.apache.org/security.html#CVE-2021-45046",
+          "https://logging.apache.org/log4j/2.x/security.html",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/SIG7FZULMNK2XF6FZRU4VWYDQXNMUGAJ",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/EOKPQGV24RRBBI4TBZUDQMM4MEH7MXCY",
+          "https://github.com/apache/logging-log4j2/compare/rel/2.3...rel/2.3.1",
+          "https://cert-portal.siemens.com/productcert/pdf/ssa-714170.pdf",
+          "https://cert-portal.siemens.com/productcert/pdf/ssa-661247.pdf",
+          "https://cert-portal.siemens.com/productcert/pdf/ssa-479842.pdf",
+          "https://cert-portal.siemens.com/productcert/pdf/ssa-397453.pdf"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "org.apache.logging.log4j:log4j-core",
+        "version": "2.14.1",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1?type=jar",
+        "vulnId": "GHSA-jfh8-c2jp-5v3q",
+        "source": "GITHUB",
+        "severity": "CRITICAL",
+        "cvssV3": 10,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.4, < 2.12.2 [OSV]",
+          ">= 2.13.0, < 2.15.0 [OSV]",
+          ">= 2.0-beta9, < 2.3.1 [OSV]"
+        ],
+        "fixedIn": [
+          "2.12.2",
+          "2.15.0",
+          "2.3.1"
+        ],
+        "latestVersion": "2.26.1",
+        "referencedCves": [
+          "CVE-2021-44228"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
+          "https://github.com/apache/logging-log4j2/pull/608",
+          "https://github.com/github/advisory-database/pull/5501",
+          "https://cert-portal.siemens.com/productcert/pdf/ssa-397453.pdf",
+          "https://packetstormsecurity.com/files/165673/UniFi-Network-Application-Unauthenticated-Log4Shell-Remote-Code-Execution.html",
+          "https://packetstormsecurity.com/files/167794/Open-Xchange-App-Suite-7.10.x-Cross-Site-Scripting-Command-Injection.html",
+          "https://packetstormsecurity.com/files/167917/MobileIron-Log4Shell-Remote-Command-Execution.html",
+          "https://packetstormsecurity.com/files/171626/AD-Manager-Plus-7122-Remote-Code-Execution.html",
+          "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2021-0032",
+          "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd",
+          "https://seclists.org/fulldisclosure/2022/Dec/2",
+          "https://seclists.org/fulldisclosure/2022/Jul/11",
+          "https://seclists.org/fulldisclosure/2022/Mar/23",
+          "https://security.netapp.com/advisory/ntap-20211210-0007",
+          "https://support.apple.com/kb/HT213189",
+          "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd",
+          "https://twitter.com/kurtseifried/status/1469345530182455296",
+          "https://www.bentley.com/en/common-vulnerability-exposure/be-2022-0001",
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-44228",
+          "https://www.debian.org/security/2021/dsa-5020",
+          "https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00646.html",
+          "https://www.kb.cert.org/vuls/id/930724",
+          "https://www.nu11secur1ty.com/2021/12/cve-2021-44228.html",
+          "https://www.oracle.com/security-alerts/alert-cve-2021-44228.html",
+          "https://www.oracle.com/security-alerts/cpuapr2022.html",
+          "https://www.oracle.com/security-alerts/cpujan2022.html",
+          "https://cert-portal.siemens.com/productcert/pdf/ssa-479842.pdf",
+          "https://cert-portal.siemens.com/productcert/pdf/ssa-661247.pdf",
+          "https://cert-portal.siemens.com/productcert/pdf/ssa-714170.pdf",
+          "https://github.com/advisories/GHSA-7rjr-3q55-vv33",
+          "https://github.com/apache/logging-log4j2",
+          "https://github.com/cisagov/log4j-affected-db",
+          "https://github.com/cisagov/log4j-affected-db/blob/develop/SOFTWARE-LIST.md",
+          "https://github.com/nu11secur1ty/CVE-mitre/tree/main/CVE-2021-44228",
+          "https://github.com/tangxiaofeng7/apache-log4j-poc",
+          "https://issues.apache.org/jira/browse/LOG4J2-3198",
+          "https://issues.apache.org/jira/browse/LOG4J2-3201",
+          "https://issues.apache.org/jira/browse/LOG4J2-3214",
+          "https://issues.apache.org/jira/browse/LOG4J2-3221",
+          "https://lists.debian.org/debian-lts-announce/2021/12/msg00007.html",
+          "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/M5CSVUNV4HWZZXGOKNSK6L7RPM7BOKIB",
+          "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/VU57UJDCFIASIO35GC55JMKSRXJMCDFM",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/M5CSVUNV4HWZZXGOKNSK6L7RPM7BOKIB",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/VU57UJDCFIASIO35GC55JMKSRXJMCDFM",
+          "https://logging.apache.org/log4j/2.x/changes-report.html#a2.15.0",
+          "https://logging.apache.org/log4j/2.x/manual/lookups.html#JndiLookup",
+          "https://logging.apache.org/log4j/2.x/manual/migration.html",
+          "https://logging.apache.org/log4j/2.x/security.html",
+          "https://msrc-blog.microsoft.com/2021/12/11/microsofts-response-to-cve-2021-44228-apache-log4j2",
+          "http://packetstormsecurity.com/files/165225/Apache-Log4j2-2.14.1-Remote-Code-Execution.html",
+          "http://packetstormsecurity.com/files/165260/VMware-Security-Advisory-2021-0028.html",
+          "http://packetstormsecurity.com/files/165261/Apache-Log4j2-2.14.1-Information-Disclosure.html",
+          "http://packetstormsecurity.com/files/165270/Apache-Log4j2-2.14.1-Remote-Code-Execution.html",
+          "http://packetstormsecurity.com/files/165281/Log4j2-Log4Shell-Regexes.html",
+          "http://packetstormsecurity.com/files/165282/Log4j-Payload-Generator.html",
+          "http://packetstormsecurity.com/files/165306/L4sh-Log4j-Remote-Code-Execution.html",
+          "http://packetstormsecurity.com/files/165307/Log4j-Remote-Code-Execution-Word-Bypassing.html",
+          "http://packetstormsecurity.com/files/165311/log4j-scan-Extensive-Scanner.html",
+          "http://packetstormsecurity.com/files/165371/VMware-Security-Advisory-2021-0028.4.html",
+          "http://packetstormsecurity.com/files/165532/Log4Shell-HTTP-Header-Injection.html",
+          "http://packetstormsecurity.com/files/165642/VMware-vCenter-Server-Unauthenticated-Log4Shell-JNDI-Injection-Remote-Code-Execution.html",
+          "http://packetstormsecurity.com/files/165673/UniFi-Network-Application-Unauthenticated-Log4Shell-Remote-Code-Execution.html",
+          "http://packetstormsecurity.com/files/167794/Open-Xchange-App-Suite-7.10.x-Cross-Site-Scripting-Command-Injection.html",
+          "http://packetstormsecurity.com/files/167917/MobileIron-Log4Shell-Remote-Command-Execution.html",
+          "http://packetstormsecurity.com/files/171626/AD-Manager-Plus-7122-Remote-Code-Execution.html",
+          "http://seclists.org/fulldisclosure/2022/Dec/2",
+          "http://seclists.org/fulldisclosure/2022/Jul/11",
+          "http://seclists.org/fulldisclosure/2022/Mar/23",
+          "http://www.openwall.com/lists/oss-security/2021/12/10/1",
+          "http://www.openwall.com/lists/oss-security/2021/12/10/2",
+          "http://www.openwall.com/lists/oss-security/2021/12/10/3",
+          "http://www.openwall.com/lists/oss-security/2021/12/13/1",
+          "http://www.openwall.com/lists/oss-security/2021/12/13/2",
+          "http://www.openwall.com/lists/oss-security/2021/12/14/4",
+          "http://www.openwall.com/lists/oss-security/2021/12/15/3"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-core",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.13.2?type=jar",
+        "vulnId": "GHSA-7hhh-6rmp-j9qf",
+        "source": "GITHUB",
+        "severity": "HIGH",
+        "cvssV3": 7.5,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.8.0, < 2.18.11 [OSV]",
+          ">= 2.19.0, < 2.21.7 [OSV]",
+          ">= 2.22.0, < 2.22.3 [OSV]"
+        ],
+        "fixedIn": [
+          "2.18.11",
+          "2.21.7",
+          "2.22.3"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2026-89425"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://github.com/FasterXML/jackson-core/security/advisories/GHSA-7hhh-6rmp-j9qf",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-89425",
+          "https://github.com/FasterXML/jackson-core/pull/1698",
+          "https://github.com/FasterXML/jackson-core/commit/211cf2c5d91abbec38067f37efc1363cd4e88ee3",
+          "https://github.com/FasterXML/jackson-core",
+          "https://github.com/FasterXML/jackson-core/releases/tag/jackson-core-2.18.11",
+          "https://github.com/FasterXML/jackson-core/releases/tag/jackson-core-3.2.3"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-core",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.13.2?type=jar",
+        "vulnId": "GHSA-h46c-h94j-95f3",
+        "source": "GITHUB",
+        "severity": "HIGH",
+        "aliases": [],
+        "affectedRanges": [
+          "< 2.15.0 [OSV]"
+        ],
+        "fixedIn": [
+          "2.15.0"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2025-52999"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://github.com/FasterXML/jackson-core/security/advisories/GHSA-h46c-h94j-95f3",
+          "https://nvd.nist.gov/vuln/detail/CVE-2025-52999",
+          "https://github.com/FasterXML/jackson-core/pull/943",
+          "https://github.com/FasterXML/jackson-core"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-core",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.13.2?type=jar",
+        "vulnId": "GHSA-r7wm-3cxj-wff9",
+        "source": "GITHUB",
+        "severity": "HIGH",
+        "aliases": [],
+        "affectedRanges": [
+          "< 2.18.8 [OSV]",
+          ">= 2.19.0, < 2.21.4 [OSV]"
+        ],
+        "fixedIn": [
+          "2.18.8",
+          "2.21.4"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2026-68494"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://github.com/FasterXML/jackson-core/security/advisories/GHSA-r7wm-3cxj-wff9",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-68494",
+          "https://github.com/FasterXML/jackson-core/pull/1611",
+          "https://github.com/FasterXML/jackson-core/commit/050b429804dce2a7e08f0be1b0b4c3d040fdb9cd",
+          "https://github.com/FasterXML/jackson-core/commit/4cdd529749da396cc7edf6d4a2aad41d47902641",
+          "https://github.com/FasterXML/jackson-core/commit/c5941e5aae7fd5aeac55d66933cfb82b9aabeef8",
+          "https://github.com/FasterXML/jackson-core"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-databind",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar",
+        "vulnId": "GHSA-57j2-w4cx-62h2",
+        "source": "GITHUB",
+        "severity": "HIGH",
+        "cvssV3": 7.5,
+        "aliases": [],
+        "affectedRanges": [
+          "< 2.12.6.1 [OSV]",
+          ">= 2.13.0, < 2.13.2.1 [OSV]"
+        ],
+        "fixedIn": [
+          "2.12.6.1",
+          "2.13.2.1"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2020-36518"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2020-36518",
+          "https://github.com/FasterXML/jackson-databind/issues/2816",
+          "https://github.com/FasterXML/jackson-databind/commit/0a8157c6ca478b1bc7be4ba7dccdb3863275f0de",
+          "https://github.com/FasterXML/jackson-databind/commit/3cc52f82ecf943e06c1d7c3b078e405fb3923d2b",
+          "https://github.com/FasterXML/jackson-databind/commit/8238ab41d0350fb915797c89d46777b4496b74fd",
+          "https://github.com/FasterXML/jackson-databind/commit/b3587924ee5d8695942f364d0d404d48d0ea6126",
+          "https://github.com/FasterXML/jackson-databind/commit/fcfc4998ec23f0b1f7f8a9521c2b317b6c25892b",
+          "https://github.com/FasterXML/jackson-databind",
+          "https://github.com/FasterXML/jackson/wiki/Jackson-Release-2.12",
+          "https://github.com/FasterXML/jackson/wiki/Jackson-Release-2.13",
+          "https://lists.debian.org/debian-lts-announce/2022/05/msg00001.html",
+          "https://lists.debian.org/debian-lts-announce/2022/11/msg00035.html",
+          "https://security.netapp.com/advisory/ntap-20220506-0004",
+          "https://www.debian.org/security/2022/dsa-5283",
+          "https://www.oracle.com/security-alerts/cpuapr2022.html",
+          "https://www.oracle.com/security-alerts/cpujul2022.html"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-databind",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar",
+        "vulnId": "GHSA-cxp5-3px4-pw24",
+        "source": "GITHUB",
+        "severity": "HIGH",
+        "cvssV3": 7.5,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.5.0, < 2.18.11 [OSV]",
+          ">= 2.19.0, < 2.21.7 [OSV]",
+          ">= 2.22.0, < 2.22.3 [OSV]"
+        ],
+        "fixedIn": [
+          "2.18.11",
+          "2.21.7",
+          "2.22.3"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2026-91777"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-cxp5-3px4-pw24",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-91777",
+          "https://github.com/FasterXML/jackson-databind/issues/6204",
+          "https://github.com/FasterXML/jackson-databind/pull/6204",
+          "https://github.com/FasterXML/jackson-databind/commit/37ad9b81712cbb9fb62c2d2c1813593252a24b67",
+          "https://github.com/FasterXML/jackson-databind",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.18.11",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.21.7",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.22.3",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-3.1.7",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-3.2.3"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-databind",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar",
+        "vulnId": "GHSA-j3rv-43j4-c7qm",
+        "source": "GITHUB",
+        "severity": "HIGH",
+        "cvssV3": 8.1,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.19.0, < 2.21.4 [OSV]",
+          ">= 3.0.0, < 3.1.4 [OSV]",
+          ">= 2.10.0, < 2.18.8 [OSV]"
+        ],
+        "fixedIn": [
+          "2.21.4",
+          "3.1.4",
+          "2.18.8"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2026-54512"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-j3rv-43j4-c7qm",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-54512",
+          "https://github.com/FasterXML/jackson-databind/issues/5988",
+          "https://github.com/FasterXML/jackson-databind/commit/434d6c511de7fdd9872f29157aafb6162d12d8d5",
+          "https://github.com/FasterXML/jackson-databind"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-databind",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar",
+        "vulnId": "GHSA-jjjh-jjxp-wpff",
+        "source": "GITHUB",
+        "severity": "HIGH",
+        "cvssV3": 7.5,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.4.0-rc1, < 2.12.7.1 [OSV]",
+          ">= 2.13.0, < 2.13.4.2 [OSV]"
+        ],
+        "fixedIn": [
+          "2.12.7.1",
+          "2.13.4.2"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2022-42003"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2022-42003",
+          "https://github.com/FasterXML/jackson-databind/issues/3590",
+          "https://github.com/FasterXML/jackson-databind/issues/3627",
+          "https://github.com/FasterXML/jackson-databind/commit/0e37a39502439ecbaa1a5b5188387c01bf7f7fa1",
+          "https://github.com/FasterXML/jackson-databind/commit/2c4a601c626f7790cad9d3c322d244e182838288",
+          "https://github.com/FasterXML/jackson-databind/commit/7ba9ac5b87a9d6ac0d2815158ecbeb315ad4dcdc",
+          "https://github.com/FasterXML/jackson-databind/commit/cd090979b7ea78c75e4de8a4aed04f7e9fa8deea",
+          "https://github.com/FasterXML/jackson-databind/commit/d499f2e7bbc5ebd63af11e1f5cf1989fa323aa45",
+          "https://github.com/FasterXML/jackson-databind/commit/d78d00ee7b5245b93103fef3187f70543d67ca33",
+          "https://www.debian.org/security/2022/dsa-5283",
+          "https://security.netapp.com/advisory/ntap-20221124-0004",
+          "https://security.gentoo.org/glsa/202210-21",
+          "https://lists.debian.org/debian-lts-announce/2022/11/msg00035.html",
+          "https://github.com/FasterXML/jackson-databind/compare/jackson-databind-2.13.4.1...jackson-databind-2.13.4.2",
+          "https://github.com/FasterXML/jackson-databind/commits/jackson-databind-2.4.0-rc1?after=75b97b8519f0d50c62523ad85170d80a197a2c86+174&branch=jackson-databind-2.4.0-rc1&qualified_name=refs%2Ftags%2Fjackson-databind-2.4.0-rc1",
+          "https://github.com/FasterXML/jackson-databind/blob/2.13/release-notes/VERSION-2.x",
+          "https://github.com/FasterXML/jackson-databind",
+          "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=51020"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-databind",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar",
+        "vulnId": "GHSA-rgv9-q543-rqg4",
+        "source": "GITHUB",
+        "severity": "HIGH",
+        "cvssV3": 7.5,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.4.0-rc1, < 2.12.7.1 [OSV]",
+          ">= 2.13.0, < 2.13.4 [OSV]"
+        ],
+        "fixedIn": [
+          "2.12.7.1",
+          "2.13.4"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2022-42004"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2022-42004",
+          "https://github.com/FasterXML/jackson-databind/issues/3582",
+          "https://github.com/FasterXML/jackson-databind/commit/063183589218fec19a9293ed2f17ec53ea80ba88",
+          "https://github.com/FasterXML/jackson-databind/commit/0e37a39502439ecbaa1a5b5188387c01bf7f7fa1",
+          "https://github.com/FasterXML/jackson-databind/commit/35de19e7144c4df8ab178b800ba86e80c3d84252",
+          "https://github.com/FasterXML/jackson-databind/commit/cd090979b7ea78c75e4de8a4aed04f7e9fa8deea",
+          "https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=50490",
+          "https://github.com/FasterXML/jackson-databind",
+          "https://lists.debian.org/debian-lts-announce/2022/11/msg00035.html",
+          "https://security.gentoo.org/glsa/202210-21",
+          "https://security.netapp.com/advisory/ntap-20221118-0008",
+          "https://www.debian.org/security/2022/dsa-5283"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-databind",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar",
+        "vulnId": "GHSA-rmj7-2vxq-3g9f",
+        "source": "GITHUB",
+        "severity": "HIGH",
+        "cvssV3": 8.1,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.19.0, < 2.21.4 [OSV]",
+          ">= 3.0.0, < 3.1.4 [OSV]",
+          ">= 2.10.0, < 2.18.8 [OSV]"
+        ],
+        "fixedIn": [
+          "2.21.4",
+          "3.1.4",
+          "2.18.8"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2026-54513"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-rmj7-2vxq-3g9f",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-54513",
+          "https://github.com/FasterXML/jackson-databind/issues/5983",
+          "https://github.com/FasterXML/jackson-databind/issues/5981",
+          "https://github.com/FasterXML/jackson-databind/pull/5984",
+          "https://github.com/FasterXML/jackson-databind/commit/24529da29fdf46ff94ca38de9ebf31cd188f5e8e",
+          "https://github.com/FasterXML/jackson-databind/commit/01d1692c8d0ed03e51a0e3c4f8a9e6908e4931e5",
+          "https://access.redhat.com/errata/RHSA-2026:50849",
+          "https://access.redhat.com/errata/RHSA-2026:54435",
+          "https://access.redhat.com/errata/RHSA-2026:54622",
+          "https://access.redhat.com/errata/RHSA-2026:62260",
+          "https://access.redhat.com/errata/RHSA-2026:66488",
+          "https://access.redhat.com/errata/RHSA-2026:66545",
+          "https://access.redhat.com/security/cve/CVE-2026-54513",
+          "https://bugzilla.redhat.com/show_bug.cgi?id=2492010",
+          "https://github.com/FasterXML/jackson-databind",
+          "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-54513.json",
+          "https://access.redhat.com/errata/RHSA-2026:36839",
+          "https://access.redhat.com/errata/RHSA-2026:40895",
+          "https://access.redhat.com/errata/RHSA-2026:41951",
+          "https://access.redhat.com/errata/RHSA-2026:43218",
+          "https://access.redhat.com/errata/RHSA-2026:43400",
+          "https://access.redhat.com/errata/RHSA-2026:44061",
+          "https://access.redhat.com/errata/RHSA-2026:44062",
+          "https://access.redhat.com/errata/RHSA-2026:44063",
+          "https://access.redhat.com/errata/RHSA-2026:44064",
+          "https://access.redhat.com/errata/RHSA-2026:44065",
+          "https://access.redhat.com/errata/RHSA-2026:44066",
+          "https://access.redhat.com/errata/RHSA-2026:44271",
+          "https://access.redhat.com/errata/RHSA-2026:48095",
+          "https://access.redhat.com/errata/RHSA-2026:48151",
+          "https://access.redhat.com/errata/RHSA-2026:50846",
+          "https://access.redhat.com/errata/RHSA-2026:50847",
+          "https://access.redhat.com/errata/RHSA-2026:50848"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-databind",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar",
+        "vulnId": "GHSA-wv8q-qhhj-9h54",
+        "source": "GITHUB",
+        "severity": "HIGH",
+        "cvssV3": 7.5,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.19.0, < 2.21.7 [OSV]",
+          ">= 2.22.0, < 2.22.3 [OSV]",
+          ">= 2.0.0, < 2.18.11 [OSV]"
+        ],
+        "fixedIn": [
+          "2.21.7",
+          "2.22.3",
+          "2.18.11"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2026-91776"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-wv8q-qhhj-9h54",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-91776",
+          "https://github.com/FasterXML/jackson-databind/issues/6203",
+          "https://github.com/FasterXML/jackson-databind/commit/2870d1d6dc1b7e1c07ee11dd5b04ab71cddbb577",
+          "https://github.com/FasterXML/jackson-databind",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.18.11",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.21.7",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.22.3",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-3.1.7",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-3.2.3"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "org.apache.logging.log4j:log4j-core",
+        "version": "2.14.1",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1?type=jar",
+        "vulnId": "GHSA-p6xc-xr62-6r2g",
+        "source": "GITHUB",
+        "severity": "HIGH",
+        "cvssV3": 8.6,
+        "aliases": [],
+        "affectedRanges": [
+          "< 2.3.1 [OSV]",
+          ">= 2.4.0, < 2.12.3 [OSV]",
+          ">= 2.13.0, < 2.17.0 [OSV]"
+        ],
+        "fixedIn": [
+          "2.3.1",
+          "2.12.3",
+          "2.17.0"
+        ],
+        "latestVersion": "2.26.1",
+        "referencedCves": [
+          "CVE-2021-45105"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2021-45105",
+          "https://www.zerodayinitiative.com/advisories/ZDI-21-1541",
+          "https://www.oracle.com/security-alerts/cpujul2022.html",
+          "https://www.oracle.com/security-alerts/cpujan2022.html",
+          "https://www.oracle.com/security-alerts/cpuapr2022.html",
+          "https://www.kb.cert.org/vuls/id/930724",
+          "https://www.debian.org/security/2021/dsa-5024",
+          "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd",
+          "https://security.netapp.com/advisory/ntap-20211218-0001",
+          "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd",
+          "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2021-0032",
+          "https://logging.apache.org/log4j/2.x/security.html",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/SIG7FZULMNK2XF6FZRU4VWYDQXNMUGAJ",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/EOKPQGV24RRBBI4TBZUDQMM4MEH7MXCY",
+          "https://lists.debian.org/debian-lts-announce/2021/12/msg00017.html",
+          "https://cert-portal.siemens.com/productcert/pdf/ssa-501673.pdf",
+          "https://cert-portal.siemens.com/productcert/pdf/ssa-479842.pdf",
+          "http://www.openwall.com/lists/oss-security/2021/12/19/1"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-databind",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar",
+        "vulnId": "GHSA-3wrr-7qpf-2prh",
+        "source": "GITHUB",
+        "severity": "MEDIUM",
+        "cvssV3": 7.5,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.10.0, < 2.14.0 [OSV]"
+        ],
+        "fixedIn": [
+          "2.14.0"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2026-50193"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-3wrr-7qpf-2prh",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-50193",
+          "https://github.com/FasterXML/jackson-databind/issues/3447",
+          "https://github.com/FasterXML/jackson-databind/commit/a1fa4ae4ecf5cee16da465985f135f3e81816f8c",
+          "https://github.com/FasterXML/jackson-databind"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-databind",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar",
+        "vulnId": "GHSA-5gvw-p9qm-jgwh",
+        "source": "GITHUB",
+        "severity": "MEDIUM",
+        "cvssV3": 6.5,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.0.0-RC1, < 2.18.9 [OSV]",
+          ">= 2.19.0, < 2.21.5 [OSV]",
+          ">= 2.22.0, < 2.22.1 [OSV]"
+        ],
+        "fixedIn": [
+          "2.18.9",
+          "2.21.5",
+          "2.22.1"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2026-59889"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-5gvw-p9qm-jgwh",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-59889",
+          "https://github.com/FasterXML/jackson-databind/issues/6060",
+          "https://github.com/FasterXML/jackson-databind/pull/6056",
+          "https://github.com/FasterXML/jackson-databind/commit/d627a8a86fcb062429282f79f3f256f181ed2c7b",
+          "https://github.com/FasterXML/jackson-databind"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-databind",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar",
+        "vulnId": "GHSA-5jmj-h7xm-6q6v",
+        "source": "GITHUB",
+        "severity": "MEDIUM",
+        "cvssV3": 5.3,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.19.0, < 2.21.5 [OSV]",
+          ">= 2.22.0, < 2.22.1 [OSV]",
+          ">= 2.8.0, < 2.18.9 [OSV]",
+          ">= 3.1.0, < 3.1.4 [OSV]"
+        ],
+        "fixedIn": [
+          "2.21.5",
+          "2.22.1",
+          "2.18.9",
+          "3.1.4"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2026-54515"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-5jmj-h7xm-6q6v",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-54515",
+          "https://github.com/FasterXML/jackson-databind/issues/5962",
+          "https://github.com/FasterXML/jackson-databind/issues/5964",
+          "https://github.com/FasterXML/jackson-databind/commit/0e1b0b211f7a53baa62ba2f4c9bd006c7bf4d5fa",
+          "https://github.com/FasterXML/jackson-databind"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-databind",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar",
+        "vulnId": "GHSA-gx83-3vf8-gh7j",
+        "source": "GITHUB",
+        "severity": "MEDIUM",
+        "cvssV3": 5.6,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.11.0, < 2.18.10 [OSV]",
+          ">= 2.19.0, < 2.21.6 [OSV]",
+          ">= 2.22.0, < 2.22.2 [OSV]"
+        ],
+        "fixedIn": [
+          "2.18.10",
+          "2.21.6",
+          "2.22.2"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2026-83557"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-gx83-3vf8-gh7j",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-83557",
+          "https://github.com/FasterXML/jackson-databind/issues/6156",
+          "https://github.com/FasterXML/jackson-databind/pull/6155",
+          "https://github.com/FasterXML/jackson-databind/commit/eb3b7fc0f9c0d27f471550ac3316b17d1987388f",
+          "https://github.com/FasterXML/jackson-databind",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.18.10",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.21.6",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.22.2",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-3.1.6",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-3.2.2"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-databind",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar",
+        "vulnId": "GHSA-hgj6-7826-r7m5",
+        "source": "GITHUB",
+        "severity": "MEDIUM",
+        "cvssV3": 5.3,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.19.0, < 2.21.4 [OSV]",
+          ">= 2.0.0, < 2.18.8 [OSV]"
+        ],
+        "fixedIn": [
+          "2.21.4",
+          "2.18.8"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2026-54514"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-hgj6-7826-r7m5",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-54514",
+          "https://github.com/FasterXML/jackson-databind/pull/5951",
+          "https://github.com/FasterXML/jackson-databind/commit/1f5a1037b1e9e05920e755cb35f198bcd46667e4",
+          "https://github.com/FasterXML/jackson-databind"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-databind",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar",
+        "vulnId": "GHSA-vvgp-rfg2-7rr6",
+        "source": "GITHUB",
+        "severity": "MEDIUM",
+        "cvssV3": 5.3,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.19.0, < 2.21.5 [OSV]",
+          ">= 2.22.0, < 2.22.1 [OSV]",
+          ">= 2.0.0, < 2.18.9 [OSV]"
+        ],
+        "fixedIn": [
+          "2.21.5",
+          "2.22.1",
+          "2.18.9"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2026-77310"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-vvgp-rfg2-7rr6",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-77310",
+          "https://github.com/FasterXML/jackson-databind/pull/6058",
+          "https://github.com/FasterXML/jackson-databind/commit/2fc7bd9057dd051d7dea0e5fcad89822d0fa5ebd",
+          "https://github.com/FasterXML/jackson-databind",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.18.9",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.21.5",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.22.1",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-3.1.5",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-3.2.1"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "com.fasterxml.jackson.core:jackson-databind",
+        "version": "2.13.2",
+        "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.13.2?type=jar",
+        "vulnId": "GHSA-wjgm-6hv5-3cvf",
+        "source": "GITHUB",
+        "severity": "MEDIUM",
+        "cvssV3": 5.3,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.19.0, < 2.21.6 [OSV]",
+          ">= 2.22.0, < 2.22.2 [OSV]",
+          ">= 2.8.0, < 2.18.10 [OSV]"
+        ],
+        "fixedIn": [
+          "2.21.6",
+          "2.22.2",
+          "2.18.10"
+        ],
+        "latestVersion": "2.23.0",
+        "referencedCves": [
+          "CVE-2026-19032"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-wjgm-6hv5-3cvf",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-19032",
+          "https://github.com/FasterXML/jackson-databind/pull/6129",
+          "https://github.com/FasterXML/jackson-databind/commit/cc6756b61ed90b6b9227f670e0408d5d9bd48551",
+          "https://github.com/FasterXML/jackson-databind/commit/ce26eda3481cd796f76ba4c53ffe1da23b53f166",
+          "https://github.com/FasterXML/jackson-databind/commit/d94bb632becfe0ba96926b9909ab06d1f87aad6d",
+          "https://github.com/FasterXML/jackson-databind",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.18.10",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.21.6",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.22.2",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-3.1.6",
+          "https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-3.2.2"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "org.apache.logging.log4j:log4j-api",
+        "version": "2.14.1",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-api@2.14.1?type=jar",
+        "vulnId": "GHSA-qv9r-c865-cp47",
+        "source": "GITHUB",
+        "severity": "MEDIUM",
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.13.1, < 2.25.5 [OSV]",
+          ">= 2.26.0, < 2.26.1 [OSV]"
+        ],
+        "fixedIn": [
+          "2.25.5",
+          "2.26.1"
+        ],
+        "latestVersion": "2.26.1",
+        "referencedCves": [
+          "CVE-2026-49844"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-49844",
+          "https://github.com/apache/logging-log4j2/pull/4163",
+          "https://github.com/apache/logging-log4j2/commit/19edb23e162d6c728a8c2221a240037d389ed300",
+          "https://github.com/apache/logging-log4j2/commit/feadf8eb0b4acb6ddfa4c0ab2bbc6d88b8e12d82",
+          "https://github.com/apache/logging-log4j2",
+          "https://github.com/apache/logging-log4j2/releases/tag/rel/2.25.5",
+          "https://github.com/apache/logging-log4j2/releases/tag/rel/2.26.1",
+          "https://logging.apache.org/cyclonedx/vdr.xml",
+          "https://logging.apache.org/log4j/2.x/manual/json-template-layout.html#event-template-resolver-message",
+          "https://logging.apache.org/security.html#CVE-2026-49844"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "org.apache.logging.log4j:log4j-core",
+        "version": "2.14.1",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1?type=jar",
+        "vulnId": "GHSA-3pxv-7cmr-fjr4",
+        "source": "GITHUB",
+        "severity": "MEDIUM",
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.0-alpha1, < 2.25.4 [OSV]",
+          ">= 3.0.0-alpha1, <= 3.0.0-beta3 [OSV]"
+        ],
+        "fixedIn": [
+          "2.25.4"
+        ],
+        "latestVersion": "2.26.1",
+        "referencedCves": [
+          "CVE-2026-34480"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-34480",
+          "https://github.com/apache/logging-log4j2/pull/4077",
+          "https://github.com/apache/logging-log4j2",
+          "https://lists.apache.org/thread/5x0hcnng0chhghp6jgjdp3qmbbhfjzhb",
+          "https://logging.apache.org/cyclonedx/vdr.xml",
+          "https://logging.apache.org/log4j/2.x/manual/layouts.html#XmlLayout",
+          "https://logging.apache.org/security.html#CVE-2026-34480",
+          "http://www.openwall.com/lists/oss-security/2026/04/10/9"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "org.apache.logging.log4j:log4j-core",
+        "version": "2.14.1",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1?type=jar",
+        "vulnId": "GHSA-6hg6-v5c8-fphq",
+        "source": "GITHUB",
+        "severity": "MEDIUM",
+        "aliases": [],
+        "affectedRanges": [
+          ">= 3.0.0-alpha1, <= 3.0.0-beta3 [OSV]",
+          ">= 2.12.0, < 2.25.4 [OSV]"
+        ],
+        "fixedIn": [
+          "2.25.4"
+        ],
+        "latestVersion": "2.26.1",
+        "referencedCves": [
+          "CVE-2026-34477"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-34477",
+          "https://github.com/apache/logging-log4j2/pull/4075",
+          "https://github.com/apache/logging-log4j2",
+          "https://lists.apache.org/thread/lkx8cl46t2bvkcwfcb2pd43ygc097lq4",
+          "https://logging.apache.org/cyclonedx/vdr.xml",
+          "https://logging.apache.org/log4j/2.x/manual/appenders/network.html#SslConfiguration-attr-verifyHostName",
+          "https://logging.apache.org/security.html#CVE-2026-34477"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "org.apache.logging.log4j:log4j-core",
+        "version": "2.14.1",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1?type=jar",
+        "vulnId": "GHSA-8489-44mv-ggj8",
+        "source": "GITHUB",
+        "severity": "MEDIUM",
+        "cvssV3": 6.6,
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.4, < 2.12.4 [OSV]",
+          ">= 2.13.0, < 2.17.1 [OSV]",
+          ">= 2.0-beta7, < 2.3.2 [OSV]"
+        ],
+        "fixedIn": [
+          "2.12.4",
+          "2.17.1",
+          "2.3.2"
+        ],
+        "latestVersion": "2.26.1",
+        "referencedCves": [
+          "CVE-2021-44832"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2021-44832",
+          "https://cert-portal.siemens.com/productcert/pdf/ssa-784507.pdf",
+          "https://github.com/apache/logging-log4j2",
+          "https://issues.apache.org/jira/browse/LOG4J2-3293",
+          "https://lists.apache.org/thread/s1o5vlo78ypqxnzn6p8zf6t9shtq5143",
+          "https://lists.debian.org/debian-lts-announce/2021/12/msg00036.html",
+          "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/EVV25FXL4FU5X6X5BSL7RLQ7T6F65MRA",
+          "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/T57MPJUW3MA6QGWZRTMCHHMMPQNVKGFC",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/EVV25FXL4FU5X6X5BSL7RLQ7T6F65MRA",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/T57MPJUW3MA6QGWZRTMCHHMMPQNVKGFC",
+          "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd",
+          "https://security.netapp.com/advisory/ntap-20220104-0001",
+          "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-apache-log4j-qRuKNEbd",
+          "https://www.oracle.com/security-alerts/cpuapr2022.html",
+          "https://www.oracle.com/security-alerts/cpujan2022.html",
+          "https://www.oracle.com/security-alerts/cpujul2022.html",
+          "http://www.openwall.com/lists/oss-security/2021/12/28/1"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "org.apache.logging.log4j:log4j-core",
+        "version": "2.14.1",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1?type=jar",
+        "vulnId": "GHSA-h383-gmxw-35v2",
+        "source": "GITHUB",
+        "severity": "MEDIUM",
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.7, < 2.25.4 [OSV]",
+          ">= 3.0.0-beta1, <= 3.0.0-beta2 [OSV]"
+        ],
+        "fixedIn": [
+          "2.25.4"
+        ],
+        "latestVersion": "2.26.1",
+        "referencedCves": [
+          "CVE-2026-34479"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-34479",
+          "https://github.com/apache/logging-log4j2/pull/4078",
+          "https://github.com/apache/logging-log4j2",
+          "https://lists.apache.org/thread/gd0hp6mj17rn3kj279vgy4p7kd4zz5on",
+          "https://logging.apache.org/cyclonedx/vdr.xml",
+          "https://logging.apache.org/log4j/2.x/migrate-from-log4j1.html",
+          "https://logging.apache.org/security.html#CVE-2026-34479",
+          "http://www.openwall.com/lists/oss-security/2026/04/10/8"
+        ],
+        "suppressed": false
+      },
+      {
+        "component": "org.apache.logging.log4j:log4j-core",
+        "version": "2.14.1",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1?type=jar",
+        "vulnId": "GHSA-vc5p-v9hr-52mj",
+        "source": "GITHUB",
+        "severity": "MEDIUM",
+        "aliases": [],
+        "affectedRanges": [
+          ">= 2.0-beta9, < 2.25.3 [OSV]"
+        ],
+        "fixedIn": [
+          "2.25.3"
+        ],
+        "latestVersion": "2.26.1",
+        "referencedCves": [
+          "CVE-2025-68161"
+        ],
+        "analyzer": "internal",
+        "attributedOn": "2026-11-29T08:18:28.238Z",
+        "references": [
+          "https://nvd.nist.gov/vuln/detail/CVE-2025-68161",
+          "https://github.com/apache/logging-log4j2/pull/4002",
+          "https://github.com/apache/logging-log4j2/commit/3b93748497e1adbbd027fda8a5e7268ec5d0d578",
+          "https://github.com/apache/logging-log4j2",
+          "https://lists.apache.org/thread/xr33kyxq3sl67lwb61ggvm1fzc8k7dvx",
+          "https://logging.apache.org/cyclonedx/vdr.xml",
+          "https://logging.apache.org/log4j/2.x/manual/appenders/network.html#SslConfiguration-attr-verifyHostName",
+          "https://logging.apache.org/log4j/2.x/manual/systemproperties.html#log4j2.sslVerifyHostName",
+          "https://logging.apache.org/security.html#CVE-2025-68161",
+          "http://www.openwall.com/lists/oss-security/2025/12/18/1"
+        ],
+        "suppressed": false
+      }
+    ]
+  }
+}
