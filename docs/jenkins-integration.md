@@ -52,18 +52,22 @@
 
 | 빌드 | 키 | 변형 | 결과 | 원인 |
 |---|---|---|---|---|
-| #1~#3 | Service Account 키 | vulnerable / patched / vulnerable | FAILURE | 업로드와 처리 대기는 성공. 결과 조회 직전 `GET /api/v1/team/self` → **HTTP 400 "Invalid API key supplied"** (`ApiClient.getTeamPermissions`) |
+| #1~#3 | Service Account 키 | vulnerable / patched / vulnerable | FAILURE | 업로드, 처리 대기, **취약점 findings 조회와 저장은 성공** (26 / 0 / 26건이 차트에 표시됨). 그다음 `GET /api/v1/team/self` → **HTTP 400 "Invalid API key supplied"** (`ApiClient.getTeamPermissions`). 그 뒤 단계인 정책 위반 조회와 임계값 판정은 실행되지 않고, 결과와 상관없이 FAILURE |
 | #4 | 팀 API Key | vulnerable | FAILURE | `Findings exceed configured thresholds` (CRITICAL ≥ 1 → FAILURE). 의도한 동작 |
 | #5 | 팀 API Key | patched | **SUCCESS** | 0건 |
 | #6 | 팀 API Key | vulnerable | FAILURE | 임계값 초과. `Evaluating new findings against previous build #5` |
 
 화면에서 확인할 수 있는 것은 다음과 같습니다.
 - 빌드 왼쪽 메뉴에 **Dependency-Track Findings**(`/<build>/dependency-track-findings/`)와 **Policy Violations**가 생깁니다.
-- Job 페이지에 **취약점 추세 차트와 정책 위반 추세 차트**가 생깁니다.
+- Job 페이지 오른쪽 상단에 **취약점 추세 차트와 정책 위반 추세 차트**가 생깁니다. 이 위치(Jenkins의 floating box 영역)는 Jenkins 코어가 정하고, 플러그인에는 위치를 바꾸거나 숨기는 옵션이 없습니다(`JobAction.isTrendVisible()`: 결과가 있는 빌드가 하나라도 있으면 표시). 정책 위반 차트는 정책 위반을 수집한 #4부터 표시됩니다.
 - 콘솔 로그에 플러그인 진행 상황(`[DependencyTrack] …`)이 찍힙니다.
 
 **발견 1 — Service Account 키 비호환 (DT 5.2.2 + plugin 7.2.0)**
-- 플러그인은 권한을 확인하려고 `/api/v1/team/self`를 호출합니다. DT 5.2.2에서 이 API는 팀 API Key에만 응답하고, Service Account 키에는 400을 반환합니다(curl로 직접 재현함).
+- 플러그인은 findings를 저장한 **다음에** 권한을 확인하려고 `/api/v1/team/self`를 호출합니다(`DependencyTrackPublisher.publishAnalysisResult`). DT 5.2.2에서 이 API는 팀 API Key에만 응답하고, Service Account 키에는 400을 반환합니다(curl로 직접 재현함).
+- 결과적으로 Service Account 키를 쓰면 다음과 같이 됩니다.
+  - 취약점 화면과 추세 차트는 나옵니다(`build.xml`에 ResultAction 저장 확인).
+  - 정책 위반은 수집되지 않습니다.
+  - 빌드가 **항상 FAILURE**로 끝나 게이트로 쓸 수 없습니다.
 - 그래서 **플러그인에는 팀 API Key를 써야 합니다.** 이 PoC에서는 팀 `jenkins-plugin`을 만들어 BOM_UPLOAD, PROJECT_CREATION_UPLOAD, VIEW_PORTFOLIO, VIEW_VULNERABILITY, VULNERABILITY_ANALYSIS, VIEW_POLICY_VIOLATION 권한을 주었습니다.
 - 2026-11-29 기준 플러그인 저장소에는 이 문제에 대한 이슈가 없습니다. 관련된 열린 이슈로는 workload identity 지원(#480, #485)만 있습니다.
 - DT 문서는 신규 자동화 계정으로 Service Account를 권장하므로([Access control](https://github.com/DependencyTrack/docs/blob/main/docs/concepts/access-control.md#service-accounts)) 이 부분은 상충합니다. 플러그인에 이슈를 보고하는 것을 권장합니다.
