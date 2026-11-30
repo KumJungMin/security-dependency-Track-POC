@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Shared parent for the PoC Java sample variants (vulnerable/ and patched/).
+  Shared parent for the PoC Java sample (patched/).
   Holds build configuration only: pinned plugin versions + CycloneDX SBOM generation.
-  The variants are NOT modules of this POM; each one is built on its own with
-  ./mvnw -f <variant>/pom.xml, and resolves this parent through relativePath.
+  The sample is NOT a module of this POM; it is built on its own with
+  ./mvnw -f patched/pom.xml, and resolves this parent through relativePath.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

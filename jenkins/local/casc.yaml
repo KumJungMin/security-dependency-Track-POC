@@ -50,11 +50,6 @@ jobs:
   - script: |
       pipelineJob('dtrack-poc-plugin') {
         description('Dependency-Track Jenkins plugin (synchronous publishing + thresholds)')
-        // Same parameter as Jenkinsfile.plugin declares. Declaring it here keeps it across
-        // restarts (JCasC regenerates the job) and makes the very first build parameterized.
-        parameters {
-          choiceParam('VARIANT', ['vulnerable', 'patched'], 'Dependency set of the Java sample')
-        }
         definition {
           cpsScm {
             scm {

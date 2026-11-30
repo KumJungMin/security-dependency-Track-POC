@@ -1,28 +1,24 @@
 #!/usr/bin/env bash
 # Jenkins stages 1–3 for the Maven sample: Resolve → Build (package) → SBOM (bound to package).
 #
-# Usage: ./scripts/generate-maven-sbom.sh [vulnerable|patched] [--stage install|build|sbom]
-#   vulnerable (default) → artifacts/sbom/before/java-app.cdx.json
-#   patched              → artifacts/sbom/after/java-app.cdx.json
+# Usage: ./scripts/generate-maven-sbom.sh [--stage install|build|sbom]
+#   → artifacts/sbom/after/java-app.cdx.json (samples/java-app/patched)
+#   The vulnerable variant was removed from the repo; its recorded SBOM stays in artifacts/sbom/before/.
 # Also records `mvn dependency:tree` (incl. -Dverbose conflict info) and the JAR content listing
 # under artifacts/reports/java-app/ so the SBOM can be compared with Maven's own resolution.
 source "$(dirname "$0")/lib/common.sh"
 
-variant=vulnerable; only_stage=all
+only_stage=all
 while (($#)); do
   case "$1" in
     --stage) only_stage="${2:?--stage needs install|build|sbom}"; shift 2 ;;
-    *) variant="$1"; shift ;;
+    *) die "Unknown option $1" "${EXIT_CONFIG}" ;;
   esac
 done
 case "${only_stage}" in all|install|build|sbom) ;; *) die "Unknown stage '${only_stage}'" "${EXIT_CONFIG}" ;; esac
 runs() { [[ "${only_stage}" == all || "${only_stage}" == "$1" ]]; }
 
-case "${variant}" in
-  vulnerable) phase=before ;;
-  patched)    phase=after ;;
-  *) die "Unknown variant '${variant}' (expected vulnerable|patched)" "${EXIT_CONFIG}" ;;
-esac
+variant=patched; phase=after
 
 require_cmd java
 app_root="${REPO_ROOT}/samples/java-app"

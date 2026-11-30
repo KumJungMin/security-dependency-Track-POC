@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # End-to-end PoC = what a Jenkins pipeline would do, for both sample apps:
 #
-#   Scenario A  vulnerable build  → SBOM → validate → upload  as <app>@1.0.0
+#   Scenario A  recorded vulnerable SBOM (artifacts/sbom/before) → validate → upload as <app>@1.0.0
+#               (the vulnerable sample sources were removed from the repo; only their SBOM is kept)
 #   Scenario B  patched build     → SBOM → validate → upload  as <app>@1.0.1 (isLatest)
 #   Re-upload   both SBOMs to ONE version (<app>-reupload@main) to compare the two versioning approaches
 #   Scenario C  re-analysis of <app>@1.0.0 without a new build/BOM
@@ -34,7 +35,7 @@ curl -fsS --max-time 5 "${DTRACK_API_URL}/api/version" >/dev/null \
 require_ready=(--require-ready)
 ((${#inconclusive_flag[@]})) && require_ready=()
 dt_cli datasources --out "${reports}/datasources.json" --markdown "${reports}/datasources.md" ${require_ready[@]+"${require_ready[@]}"} >/dev/null \
-  || die "Data sources not READY → results would be INCONCLUSIVE. Run "Mirror now" in DT UI (Administration → Vulnerability Sources) or pass --allow-inconclusive." $?
+  || die "Data sources not READY → results would be INCONCLUSIVE. Run 'Mirror now' in DT UI (Administration → Vulnerability Sources) or pass --allow-inconclusive." $?
 
 # pipeline <app> <variant> <phase> <project-name> <project-version> <report-prefix> [extra upload flags…]
 pipeline() {
@@ -42,12 +43,14 @@ pipeline() {
   local bom="${ARTIFACTS_DIR}/sbom/${phase}/${app}.cdx.json" dir="${reports}/${app}"
   mkdir -p "${dir}"
 
-  if [[ "${skip_generate}" == false ]]; then
+  # Only the patched sample can be built; the vulnerable SBOM is the recorded one.
+  if [[ "${skip_generate}" == false && "${variant}" == patched ]]; then
     case "${app}" in
-      javascript-app) "${REPO_ROOT}/scripts/generate-npm-sbom.sh" "${variant}" --compare-tools ;;
-      java-app)       "${REPO_ROOT}/scripts/generate-maven-sbom.sh" "${variant}" ;;
+      javascript-app) "${REPO_ROOT}/scripts/generate-npm-sbom.sh" --compare-tools ;;
+      java-app)       "${REPO_ROOT}/scripts/generate-maven-sbom.sh" ;;
     esac
   fi
+  [[ -f "${bom}" ]] || die "SBOM not found: ${bom#"${REPO_ROOT}/"}" "${EXIT_CONFIG}"
 
   stage "Stage 4. Validate SBOM (${app}/${variant})"
   "${REPO_ROOT}/scripts/validate-sbom.sh" "${bom}" --report-name "${phase}-${app}" $(expected_purls "${app}" "${variant}")
@@ -72,7 +75,7 @@ expected_purls() { # PURLs that MUST be in the SBOM (Phase 4 acceptance check)
 run_app() {
   local app="$1" project="poc-$1" dir="${reports}/$1"
 
-  stage "######## ${app}: Scenario A (vulnerable) ########"
+  stage "######## ${app}: Scenario A (recorded vulnerable SBOM) ########"
   pipeline "${app}" vulnerable before "${project}" 1.0.0 A-vulnerable
 
   stage "######## ${app}: Scenario B (patched, new project version) ########"

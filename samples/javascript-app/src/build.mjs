@@ -2,7 +2,7 @@
 //
 // It only (1) syntax-checks the app sources and (2) reports which version of every
 // declared dependency is actually installed in node_modules. It never imports or
-// executes the (intentionally vulnerable) dependencies.
+// executes the dependencies.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';

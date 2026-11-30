@@ -1,29 +1,25 @@
 #!/usr/bin/env bash
 # Jenkins stages 1–3 for the npm sample: Install → Build → Generate SBOM.
 #
-# Usage: ./scripts/generate-npm-sbom.sh [vulnerable|patched] [--compare-tools] [--stage install|build|sbom]
-#   vulnerable (default) → artifacts/sbom/before/javascript-app.cdx.json
-#   patched              → artifacts/sbom/after/javascript-app.cdx.json
+# Usage: ./scripts/generate-npm-sbom.sh [--compare-tools] [--stage install|build|sbom]
+#   → artifacts/sbom/after/javascript-app.cdx.json (samples/javascript-app/patched)
+#   The vulnerable variant was removed from the repo; its recorded SBOM stays in artifacts/sbom/before/.
 #   --compare-tools      → also emit `npm sbom` and lockfile-only variants under <phase>/alt/
 #   --stage <name>       → run only one stage (lets a CI pipeline show them as separate stages)
 source "$(dirname "$0")/lib/common.sh"
 
-variant=vulnerable; compare_tools=false; only_stage=all
+compare_tools=false; only_stage=all
 while (($#)); do
   case "$1" in
     --compare-tools) compare_tools=true; shift ;;
     --stage) only_stage="${2:?--stage needs install|build|sbom}"; shift 2 ;;
-    *) variant="$1"; shift ;;
+    *) die "Unknown option $1" "${EXIT_CONFIG}" ;;
   esac
 done
 case "${only_stage}" in all|install|build|sbom) ;; *) die "Unknown stage '${only_stage}'" "${EXIT_CONFIG}" ;; esac
 runs() { [[ "${only_stage}" == all || "${only_stage}" == "$1" ]]; }
 
-case "${variant}" in
-  vulnerable) phase=before ;;
-  patched)    phase=after ;;
-  *) die "Unknown variant '${variant}' (expected vulnerable|patched)" "${EXIT_CONFIG}" ;;
-esac
+variant=patched; phase=after
 
 require_cmd node npm
 app_dir="${REPO_ROOT}/samples/javascript-app/${variant}"
@@ -36,7 +32,7 @@ mkdir -p "${out_dir}"
 
 if runs install; then
   stage "Stage 1. Install Dependencies (npm ci, lockfile-exact, lifecycle scripts disabled)"
-  # --ignore-scripts: never run install hooks of (intentionally vulnerable) packages.
+  # --ignore-scripts: never run install hooks of third-party packages.
   (cd "${app_dir}" && npm ci --ignore-scripts --no-audit --no-fund)
 fi
 

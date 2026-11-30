@@ -2,7 +2,7 @@
   "name": "poc-javascript-app",
   "version": "1.0.0",
   "private": true,
-  "description": "PoC ONLY - patched variant of the vulnerable sample.",
+  "description": "PoC ONLY - sample with fixed dependency versions.",
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {

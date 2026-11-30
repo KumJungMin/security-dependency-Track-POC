@@ -98,7 +98,7 @@
       "name": "poc-javascript-app",
       "version": "1.0.0",
       "bom-ref": "poc-javascript-app@1.0.0",
-      "description": "PoC ONLY - patched variant of the vulnerable sample.",
+      "description": "PoC ONLY - sample with fixed dependency versions.",
       "licenses": [
         {
           "license": {

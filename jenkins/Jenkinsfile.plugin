@@ -9,14 +9,9 @@
 pipeline {
   agent any
 
-  parameters {
-    choice(name: 'VARIANT', choices: ['vulnerable', 'patched'], description: 'Dependency set of the Java sample')
-  }
-
   environment {
-    // params.* are null on the very first build (before Jenkins registers the parameters) → default.
-    VARIANT = "${params.VARIANT ?: 'vulnerable'}"
-    BOM = "artifacts/sbom/${(params.VARIANT ?: 'vulnerable') == 'vulnerable' ? 'before' : 'after'}/java-app.cdx.json"
+    // Builds samples/java-app/patched (the vulnerable sample was removed from the repo).
+    BOM = 'artifacts/sbom/after/java-app.cdx.json'
   }
 
   options {
@@ -26,13 +21,13 @@ pipeline {
 
   stages {
     stage('1. Install Dependencies') {
-      steps { sh './scripts/generate-maven-sbom.sh "$VARIANT" --stage install' }
+      steps { sh './scripts/generate-maven-sbom.sh --stage install' }
     }
     stage('2. Build') {
-      steps { sh './scripts/generate-maven-sbom.sh "$VARIANT" --stage build' }
+      steps { sh './scripts/generate-maven-sbom.sh --stage build' }
     }
     stage('3. Generate SBOM') {
-      steps { sh './scripts/generate-maven-sbom.sh "$VARIANT" --stage sbom' }
+      steps { sh './scripts/generate-maven-sbom.sh --stage sbom' }
     }
     stage('4. Validate SBOM') {
       steps { sh './scripts/validate-sbom.sh "$BOM" --report-name ci-sbom' }
