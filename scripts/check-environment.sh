@@ -39,7 +39,7 @@ stage "Configuration"
 load_env
 if [[ -f "${REPO_ROOT}/.env" ]]; then ok ".env present"; else fail ".env missing → cp .env.example .env"; fi
 [[ -n "${DTRACK_DB_PASSWORD:-}" ]] && ok "DTRACK_DB_PASSWORD set" || fail "DTRACK_DB_PASSWORD empty"
-if [[ -n "${DTRACK_API_KEY:-}" ]]; then ok "DTRACK_API_KEY set"; else warn "DTRACK_API_KEY empty — required for upload (README §3: issue after first login)"; fi
+if [[ -n "${DTRACK_API_KEY:-}" ]]; then ok "DTRACK_API_KEY set"; else warn "DTRACK_API_KEY empty — required for upload (DT UI: Administration → Access Management)"; fi
 
 stage "Network (outbound HTTPS needed by mirrors and build tools)"
 for url in https://storage.googleapis.com https://api.github.com https://registry.npmjs.org https://repo1.maven.org/maven2/ https://ghcr.io/v2/; do
