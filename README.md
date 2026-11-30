@@ -116,20 +116,35 @@ dependencyTrackPublisher(
 
 > 플러그인에는 **팀 API Key**를 사용해야 합니다. Service Account 키를 쓰면 `/api/v1/team/self` 호출이 HTTP 400으로 실패합니다(Dependency-Track 5.2.2, 플러그인 7.2.0에서 확인).
 
+### 실행 예시 (Jenkins)
+
+아래 화면은 취약 버전 샘플(log4j-core 2.14.1, jackson-databind 2.13.2 등)을 빌드한 결과입니다. CRITICAL 2건, HIGH 11건, MEDIUM 13건이 탐지되어 임계값(`failedTotalCritical: 1`)에 따라 빌드가 실패했습니다.
+
+**빌드 상세: 심각도별 요약**
+
+![Jenkins 빌드 상세 화면의 취약점 요약](artifacts/screenshots/jenkins-build-summary.png)
+
+**취약점 목록: 라이브러리, 버전, 취약점 ID, 심각도, CWE**
+
+![Jenkins 플러그인의 취약점 목록 화면](artifacts/screenshots/jenkins-vulnerability-report.png)
+
+> 취약 버전 샘플은 GitHub 보안 경고를 피하기 위해 저장소에서 삭제했습니다. 현재 `samples/`에는 패치 버전만 있으며, 취약 버전의 SBOM은 [artifacts/sbom/before/](artifacts/sbom/before/)에 기록으로 남아 있습니다.
+
 ## 디렉터리 구조
 
 ```
 ├── docker-compose.yml      # Dependency-Track (apiserver, frontend, postgres)
 ├── .env.example            # 환경변수 템플릿 (.env로 복사해서 사용)
 ├── samples/
-│   ├── java-app/           # Maven 샘플 (vulnerable/, patched/, mvnw)
-│   └── javascript-app/     # npm 샘플 (vulnerable/, patched/)
+│   ├── java-app/           # Maven 샘플 (patched/, mvnw)
+│   └── javascript-app/     # npm 샘플 (patched/)
 ├── tools/                  # TypeScript CLI: SBOM 검증, 업로드, 분석 대기, 리포트
 ├── scripts/                # 실행 진입점 (start, generate-*-sbom, validate, upload, run-poc …)
 ├── jenkins/
 │   ├── Jenkinsfile.plugin  # Dependency-Track 플러그인 파이프라인
 │   └── local/              # 로컬 Jenkins (Dockerfile, plugins.txt, casc.yaml, compose.yaml)
 └── artifacts/
-    ├── sbom/               # 생성된 SBOM (before/, after/)
-    └── reports/            # 검증 리포트, API 응답 근거
+    ├── sbom/               # SBOM (before/: 삭제한 취약 버전 기록, after/: 패치 버전)
+    ├── reports/            # 검증 리포트, API 응답 근거
+    └── screenshots/        # Jenkins 실행 화면
 ```
